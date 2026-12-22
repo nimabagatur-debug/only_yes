@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Only yes</title>
+<meta name="claude:search" content="A playful question maker like the viral page where the No button runs away. The sender writes one or more questions with choices, marks which can be clicked, and shares a link. The receiver can only pick the allowed choices. Raspberry pink page with a popcorn character, in English and Mongolian.">
+<meta property="og:title" content="Танд нэг асуулт байна 💌">
+<meta property="og:description" content="Нээгээд хариултаа сонгоорой.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--red:#d92353;--pink:#ffd3de;--sun:#ffd23f;--ink:#3b0a1a;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:var(--ink);font:16px/1.5 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:14px;padding:10px 18px;font-weight:700}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:18px max(16px,calc((100vw - 1120px)/2));color:#fff}
+h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.05;font-weight:800}
+#lang{background:#fff;color:var(--ink);flex:none}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:0 max(16px,calc((100vw - 1120px)/2)) 32px;align-items:start}
+.receive main{display:block;padding:0;height:100%}
+.receive header,.receive form{display:none}
+.receive #stage{height:100%;min-height:480px;border-radius:0}
+@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}}
+#stage{position:relative;overflow:hidden;background:var(--pink);border-radius:28px;height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;gap:16px}
+#stage svg{overflow:visible;width:min(210px,50%);flex:none}
+#stage h2{margin:0;font-size:clamp(24px,4vw,40px);line-height:1.12;font-weight:800;max-width:20ch;overflow-wrap:anywhere;text-wrap:balance}
+#stage p{margin:0;overflow-wrap:anywhere;max-width:40ch}
+#from{font-weight:500}
+#btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;min-height:60px}
+#btns button{font-size:18px;padding:12px 26px;max-width:260px;overflow-wrap:anywhere;transition:transform .22s cubic-bezier(.2,1.4,.5,1);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.ok{background:#fff;z-index:1}.ok.hit{background:var(--red);color:#fff}
+.no{background:#fff;z-index:2}
+#step{font-weight:700;font-size:15px}
+#sum{list-style:none;margin:0;padding:6px 20px;background:#fff;border-radius:16px;width:min(100%,400px);text-align:start}
+#sum li{padding:9px 0;overflow-wrap:anywhere}#sum li+li{border-top:2px dashed var(--pink)}
+#sum span{display:block;font-size:14px}#sum b{font-size:17px}
+.many svg,.happy svg{width:130px!important}
+.receive #stage{overflow:hidden auto}
+#flip{position:absolute;top:14px;right:14px;background:#fff;z-index:3;font-size:14px;padding:8px 14px}
+#end{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#end button{background:var(--ink);color:#fff}
+#end .plain{background:#fff;color:var(--ink)}
+.bit{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 2.6s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(1100px) rotate(720deg)}}
+#face .sad,.happy #face .calm{display:none}
+.nervous #face .calm{display:none}.nervous #face .sad{display:inline}
+.happy #face .sad{display:none}#face .glad{display:none}.happy #face .glad{display:inline}
+</style>
+<header><h1 id="ttl">Only yes</h1><button id="lang" type="button">Монгол</button></header>
+<main>
+<section id="stage" aria-live="polite">
+<button id="flip" type="button" hidden></button>
+<svg viewBox="0 14 180 168" id="face" aria-hidden="true"></svg>
+<p id="step"></p><p id="from"></p><h2 id="q" tabindex="-1" style="outline:0"></h2><div id="btns"></div><ul id="sum" hidden></ul><p id="msg"></p><div id="end" hidden></div>
+</section>
+<style>
+form{background:#fff;border-radius:28px;padding:22px;display:grid;gap:16px}
+label,.lab{font-weight:700;display:block;margin-bottom:6px}
+form input[type=text],select{width:100%;min-height:46px;border:2px solid #e9b5c2;border-radius:12px;padding:8px 12px;background:#fff}
+.box{border:2px solid var(--pink);border-radius:18px;padding:12px;margin-bottom:12px}
+.box>input{margin-bottom:10px;font-weight:700}.box .foot{display:flex;flex-wrap:wrap;gap:8px}.box .foot button{font-size:14px;padding:8px 14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px 8px;margin-bottom:14px}
+.row select{grid-column:1/-1;font-weight:700;font-size:15px;min-height:44px;border:0}.row option{background:#fff;color:var(--ink)}
+.row button{padding:8px 12px;font-size:14px}
+.can{background:var(--red);color:#fff}.cant{background:var(--pink)}.del{background:none;font-size:20px!important}
+.soft{background:var(--pink)}
+#pre{display:flex;flex-wrap:wrap;gap:8px}#pre button{font-size:14px;padding:8px 14px}
+#copy{background:var(--sun);font-size:18px;min-height:54px;width:100%}
+#note{margin:0;font-size:14px}
+#url{margin-top:8px}
+</style>
+<form id="f" autocomplete="off">
+<div><span class="lab" id="lPre"></span><div id="pre"></div></div>
+<div><span class="lab" id="lC"></span><div id="qs"></div><button type="button" class="soft" id="addq"></button></div>
+<div><label for="im" id="lM"></label><input type="text" id="im" maxlength="200"></div>
+<div><label for="in" id="lN"></label><input type="text" id="in" maxlength="40"></div>
+<div><button type="button" id="copy"></button><input type="text" id="url" readonly hidden aria-label="Link"></div>
+<p id="note" role="status"></p>
+</form>
+</main>
+<script>
+{
+const CHAR='pop'; // pop, tix, clap or cat
+{
+const K='#3b0a1a',R='#d92353',Y='#ffd23f',W='#fff';
+const face=(m,x,y,d)=>{const a=x-d,b=x+d;
+ const cheeks=`<g fill="#ff9db5"><ellipse cx="${a-9}" cy="${y+13}" rx="8" ry="5.5"/><ellipse cx="${b+9}" cy="${y+13}" rx="8" ry="5.5"/></g>`;
+ const eye=(cx,s)=>`<circle cx="${cx}" cy="${y}" r="${s}" fill="${K}"/><circle cx="${cx+2.5}" cy="${y-3}" r="${s*.36}" fill="#fff"/>`;
+ const st=`fill="none" stroke="${K}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"`;
+ if(m===0)return cheeks+eye(a,7)+eye(b,7)+`<path d="M${x-8} ${y+11}q8 8 16 0" ${st}/>`;
+ if(m===1)return cheeks+eye(a,8.5)+eye(b,8.5)+`<path d="M${a-9} ${y-13}q6-7 13-7M${b+9} ${y-13}q-6-7-13-7" ${st}/><path d="M${x-7} ${y+17}q7-7 14 0" ${st}/><path d="M${b+20} ${y-22}q9 12 0 15q-9-3 0-15z" fill="#6cc5f0"/>`;
+ return cheeks+`<path d="M${a-7} ${y+2}q7-10 14 0M${b-7} ${y+2}q7-10 14 0" ${st}/><path d="M${x-11} ${y+9}h22q-2 15-11 15t-11-15z" fill="${K}"/><path d="M${x-6} ${y+20}q6-6 12 0q-6 6-12 0z" fill="#ff7d9b"/>`};
+const legs=(a,b,y)=>`<path d="M${a} ${y}v14h-7M${b} ${y}v14h7" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+const arms=(m,a,b,y)=>`<path d="${m===2?`M${a} ${y}q-16-6-18-24M${b} ${y}q16-6 18-24`:m===1?`M${a} ${y}q-14 0-10-14M${b} ${y}q14 0 10-14`:`M${a} ${y}q-12 4-13 16M${b} ${y}q12 4 13 16`}" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round"/>`;
+const sh=w=>`<ellipse cx="90" cy="172" rx="${w}" ry="6" fill="#f0a3b6"/>`;
+const D={
+pop:m=>{const p=[[52,56,15],[73,44,17],[97,40,18],[120,50,16],[133,60,11],[62,64,14],[88,58,17],[112,64,15]];
+ return sh(46)+legs(74,106,154)+arms(m,48,132,108)+p.map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${i%3?'#fff3c4':'#ffe28a'}"/><path d="M${x-5} ${y-3}q5 6 9-1" fill="none" stroke="#e0a800" stroke-width="2.5" stroke-linecap="round"/>`).join('')
+ +`<path d="M42 68h96l-10 90h-76z" fill="${W}"/><path d="M42 68h16l3 90h-9zM74 68h11l1 90h-9zM95 68h11l-3 90h-9zM122 68h16l-10 90h-9z" fill="${R}"/><ellipse cx="90" cy="112" rx="38" ry="30" fill="#fff"/><path d="M39 64q8.500 8 17 0t17 0 17 0 17 0 17 0 17 0v9h-102z" fill="${W}"/>`+face(m,90,106,16)},
+tix:m=>sh(58)+legs(70,110,142)+arms(m,20,160,102)+`<g transform="rotate(-4 90 98)"><path d="M24 54h132q6 0 6 6v22a14 14 0 0 0 0 28v26q0 6-6 6h-132q-6 0-6-6v-26a14 14 0 0 0 0-28v-22q0-6 6-6z" fill="${Y}"/><path d="M18 128v8q0 6 6 6h132q6 0 6-6v-8z" fill="#f2b81f"/><path d="M44 60v76M136 60v76" stroke="#c98f00" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M90 60l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="${R}"/>`+face(m,90,99,19)+`</g>`,
+clap:m=>sh(54)+legs(72,108,150)+arms(m,34,146,112)+`<rect x="32" y="72" width="116" height="80" rx="10" fill="#5a2140"/><path d="M32 128h116v14q0 10-10 10h-96q-10 0-10-10z" fill="#47162f"/><rect x="42" y="80" width="96" height="62" rx="8" fill="#fff"/><g transform="rotate(${m===2?-24:m===1?-3:-13} 36 70)"><rect x="32" y="50" width="116" height="20" rx="5" fill="#fff"/><path d="M44 50h16l-10 20h-16zM76 50h16l-10 20h-16zM108 50h16l-10 20h-16zM139 50h4q5 0 5 5v1l-7 14h-12z" fill="${R}"/></g><circle cx="38" cy="70" r="4" fill="${Y}"/>`+face(m,90,107,18),
+cat:m=>sh(48)+`<path d="M130 150q34-2 26-34q-3-11 7-15" fill="none" stroke="#f08a24" stroke-width="11" stroke-linecap="round"/><path d="M48 168q-6-52 42-52t42 52z" fill="#ff9f3f"/><path d="M68 168q-2-34 22-34t22 34z" fill="#fff1dc"/><path d="M42 72q-6-38 2-42q12 2 30 22zM138 72q6-38-2-42q-12 2-30 22z" fill="#ff9f3f"/><path d="M50 58q-2-14 0-18q6 3 14 13zM130 58q2-14 0-18q-6 3-14 13z" fill="#ffb3c5"/><ellipse cx="90" cy="86" rx="54" ry="44" fill="#ff9f3f"/><path d="M90 42v15M76 44l3 11M104 44l-3 11" stroke="#d96f10" stroke-width="5" stroke-linecap="round"/><ellipse cx="90" cy="104" rx="27" ry="19" fill="#fff1dc"/><path d="M34 88l-14-4M34 98l-14 3M146 88l14-4M146 98l14 3" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`+face(m,90,86,24)+`<path d="M85 93h10l-5 5z" fill="${R}"/>`+(m===2?`<path d="M56 134q-14-6-12-20M124 134q14-6 12-20" stroke="#ff9f3f" stroke-width="13" stroke-linecap="round" fill="none"/>`:`<ellipse cx="74" cy="166" rx="12" ry="7" fill="#fff1dc"/><ellipse cx="106" cy="166" rx="12" ry="7" fill="#fff1dc"/>`)};
+document.getElementById('face').innerHTML=['calm','sad','glad'].map((c,m)=>`<g class="${c}">${D[CHAR](m)}</g>`).join('');
+}
+const T={
+en:{other:'Монгол',lang:'en',pre:'Start from an idea',q:'Question',c:'Questions, and what each choice does',can:'Can click',cant:'Cannot click',add:'Add a choice',t:'What a blocked choice does',m:'Message at the end',n:'Your name (optional)',copy:'Copy link for receiver',copied:'Link copied. Send it to your receiver.',manual:'Copy the link above and send it.',host:'This is a preview, so links cannot open from here. Upload index.html to Vercel, then make your link on that site.',need:'Every question needs text and at least one choice that can be clicked.',again:'Try again',share:'Send my answer',scopied:'Answer copied. Paste it in your chat.',from:'A question from ',ans:'My answers:',del:'Remove choice',
+tricks:{run:'Cannot click: runs away',shrink:'Cannot click: shrinks until it disappears',swap:'Cannot click: turns into the right answer'},beg:['Are you sure?','Think again','Really?','Too slow!','Not this one','Try the other one'],
+nq:'Add a question',dq:'Remove question',pre_:[['Movie plan',{m:'The tickets are booked. See you there!',qs:[
+{q:'Can you watch a movie with me?',c:[['Yes',1],['No','run']]},
+{q:'Which movie?',c:[['The Hunger Games: Sunrise on the Reaping','shrink'],['Dune: Part Three',1],['Сайн уу, амьдрал минь: Зүрх уучил','run']]},
+{q:'Which cinema?',c:[['Tengis','run'],['Urgoo','swap'],['Cinema Next Skywing',1]]},
+{q:'What day and time?',c:[['Wed, Dec 23, 15:00','run'],['Wed, Dec 23, 22:30',1],['Thu, Dec 24, 19:00','shrink'],['Fri, Dec 25, 18:30','swap']]}]}],['Date',{q:'Will you go on a date with me?',c:[['Yes',1],['No',0]],t:'run',m:'I knew it! See you soon.'}],['Dinner',{q:'What are we eating tonight?',c:[['Hotpot',1],['Pizza',1],['I am on a diet',0]],t:'shrink',m:'Great choice. Be ready at 7!'}],['Who pays?',{q:'Who is paying for lunch today?',c:[['Me, of course',1],['You',0]],t:'swap',m:'So generous. Thank you!'}],['Sorry',{q:'Do you forgive me?',c:[['Yes',1],['Of course',1],['Never',0]],t:'run',m:'Thank you. You are the best.'}]]},
+mn:{other:'English',lang:'mn',pre:'Бэлэн санаанаас эхлэх',q:'Асуулт',c:'Асуултууд, сонголт бүр яах вэ',can:'Дарж болно',cant:'Дарж болохгүй',add:'Сонголт нэмэх',t:'Хориотой сонголт яах вэ',m:'Төгсгөлийн үг',n:'Таны нэр (заавал биш)',copy:'Илгээх холбоос хуулах',copied:'Холбоос хуулагдлаа. Хүндээ илгээгээрэй.',manual:'Дээрх холбоосыг хуулж илгээгээрэй.',host:'Энэ бол урьдчилсан харагдац тул эндээс холбоос ажиллахгүй. index.html файлыг Vercel дээр байршуулаад, тэр сайтаасаа холбоосоо үүсгээрэй.',need:'Асуулт бүр бичвэртэй, дарж болох сонголт дор хаяж нэгтэй байх ёстой.',again:'Дахин үзэх',share:'Хариултаа илгээх',scopied:'Хариулт хуулагдлаа. Чатандаа буулгаарай.',from:'Асуулт илгээсэн: ',ans:'Миний хариулт:',del:'Сонголт хасах',
+tricks:{run:'Дарж болохгүй: зугтана',shrink:'Дарж болохгүй: жижгэрсээр алга болно',swap:'Дарж болохгүй: зөв хариулт болж хувирна'},beg:['Итгэлтэй байна уу?','Дахиад бод доо','Үнэхээр үү?','Удаан байна!','Энэ биш ээ','Нөгөөг нь дар'],
+nq:'Асуулт нэмэх',dq:'Асуулт хасах',pre_:[['Киноны төлөвлөгөө',{m:'Тасалбараа захиалчихсан. Кинон дээр уулзъя!',qs:[
+{q:'Надтай хамт кино үзэх үү?',c:[['Тийм',1],['Үгүй','run']]},
+{q:'Ямар кино үзэх вэ?',c:[['The Hunger Games: Sunrise on the Reaping','shrink'],['Dune: Part Three',1],['Сайн уу, амьдрал минь: Зүрх уучил','run']]},
+{q:'Аль кино театрт үзэх вэ?',c:[['Тэнгис','run'],['Өргөө','swap'],['Cinema Next Skywing',1]]},
+{q:'Хэдний өдөр, хэдэн цагт?',c:[['12-р сарын 23, Лхагва, 15:00','run'],['12-р сарын 23, Лхагва, 22:30',1],['12-р сарын 24, Пүрэв, 19:00','shrink'],['12-р сарын 25, Баасан, 18:30','swap']]}]}],['Болзоо',{q:'Надтай болзоонд явах уу?',c:[['Тийм',1],['Үгүй',0]],t:'run',m:'Мэдэж байсан юм аа! Удахгүй уулзъя.'}],['Оройн хоол',{q:'Орой юу идэх вэ?',c:[['Хот пот',1],['Пицца',1],['Би турж байгаа',0]],t:'shrink',m:'Гоё сонголт! 7 цагт бэлэн байгаарай.'}],['Хэн даах вэ?',{q:'Өнөөдрийн өдрийн хоолыг хэн даах вэ?',c:[['Мэдээж би',1],['Чи',0]],t:'swap',m:'Ямар өгөөмөр юм бэ. Баярлалаа!'}],['Уучлаарай',{q:'Намайг уучлах уу?',c:[['Тийм',1],['Мэдээж',1],['Хэзээ ч үгүй',0]],t:'run',m:'Баярлалаа. Чи хамгийн шилдэг нь.'}]]}};
+const $=i=>document.getElementById(i),stage=$('stage');
+const copyOf=o=>JSON.parse(JSON.stringify(o));
+const TR=['run','shrink','swap'];
+const clean=o=>{ // links and drafts are untrusted: keep only known fields
+  if(!o||!Array.isArray(o.qs)||!o.qs.length)return null;
+  const qs=o.qs.slice(0,10).map(x=>({q:String(x&&x.q||'').slice(0,140),c:(x&&Array.isArray(x.c)?x.c:[]).filter(y=>Array.isArray(y)&&typeof y[0]==='string').slice(0,6).map(y=>[y[0].slice(0,60),y[1]===1?1:TR.includes(y[1])?y[1]:TR.includes(o.t)?o.t:'run'])}));
+  if(qs.some(x=>!x.q.trim()||!x.c.some(y=>y[1]===1&&y[0].trim())))return null;
+  return{qs,m:String(o.m||'').slice(0,200),n:String(o.n||'').slice(0,40),l:o.l==='mn'?'mn':'en'};
+};
+for(const l of['en','mn'])for(const p of T[l].pre_)if(!p[1].qs)p[1]={m:p[1].m,qs:[{q:p[1].q,c:p[1].c.map(c=>[c[0],c[1]||p[1].t])}]};
+const plan=l=>({...copyOf(T[l].pre_[0][1]),n:'',l});
+const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>{try{return clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0)))))}catch{return null}};
+let framed=true;try{framed=self.top!==self}catch{}
+const isPlan=location.hash==='#movie';
+const got=isPlan?plan('mn'):location.hash.length>12?dec(location.hash.slice(1)):null;
+let S=got||plan('mn'),tries=0,at=0,picks=[],shown=0;
+const L=()=>T[S.l];
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;if(tag==='button')e.type='button';return e};
+
+function flee(b,px,py){
+  const s=stage.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight,p=12;
+  const oks=[...$('btns').querySelectorAll('.ok'),...($('flip').hidden?[]:[$('flip')])].map(o=>{const r=o.getBoundingClientRect();return[r.left-s.left,r.top-s.top,r.right-s.left,r.bottom-s.top]});
+  let best=null,score=-1e9;
+  for(let i=0;i<40;i++){
+    const x=p+Math.random()*Math.max(0,s.width-w-2*p),y=p+Math.random()*Math.max(0,s.height-h-2*p);
+    let d=Math.min(260,Math.hypot(x+w/2-px,y+h/2-py))+Math.random()*60;
+    if(oks.some(r=>x<r[2]+8&&x+w>r[0]-8&&y<r[3]+8&&y+h>r[1]-8))d-=1000;
+    if(d>score){score=d;best=[x,y]}
+  }
+  b.style.transform=`translate(${best[0]-b.offsetLeft}px,${best[1]-b.offsetTop}px)`;
+}
+function dodge(b,x,y){
+  const now=performance.now();if(now-(b._t||0)<180)return;b._t=now;
+  tries++;stage.classList.add('nervous');
+  if(b._k==='swap'){
+    const c=S.qs[at].c,i=c.findIndex(x=>x[1]===1&&x[0].trim());
+    b.className='ok';b.textContent=c[i][0];b._ok=true;b._until=now+350;b.tabIndex=0;b._i=i;return;
+  }
+  if(b._k==='shrink'){
+    b._s=(b._s||1)-.22;
+    if(b._s<.3){b.style.visibility='hidden';return}
+    b.style.transform=`scale(${b._s})`;
+  }else{b.textContent=L().beg[(tries-1)%L().beg.length];flee(b,x,y)}
+  document.querySelectorAll('#btns .ok').forEach(o=>o.style.transform=`scale(${tries>4?Math.min(1.12,1+(tries-4)*.03):1})`);
+}
+function play(i=0){
+  at=Math.min(i,S.qs.length-1);if(!at)picks=[];
+  const Q=S.qs[at],cs=Q.c.map((c,k)=>[...c,k]).filter(c=>c[0].trim());
+  tries=0;shown=performance.now();stage.className=cs.length>2?'many':'';document.querySelectorAll('.bit').forEach(b=>b.remove());
+  $('step').textContent=S.qs.length>1?`${at+1} / ${S.qs.length}`:'';
+  $('from').textContent=S.n.trim()?L().from+S.n.trim():'';$('from').hidden=!S.n.trim()||at>0;
+  $('q').textContent=Q.q;$('msg').textContent='';$('sum').hidden=$('end').hidden=true;$('btns').hidden=false;
+  $('btns').replaceChildren(...cs.map(([t,ok,k])=>{
+    const good=ok===1,b=el('button',good?'ok':'no',t);b._ok=good;b._k=ok;b._i=k;
+    if(!good)b.tabIndex=-1;
+    const away=e=>{if(!b._ok){e.preventDefault();const s=stage.getBoundingClientRect();dodge(b,e.clientX-s.left,e.clientY-s.top)}};
+    b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')away(e)});
+    b.addEventListener('pointerdown',away);
+    b.addEventListener('click',e=>{if(!b._ok)return away(e);const n=performance.now();if(n<(b._until||0)||n-shown<350)return; // ignore a double tap carried over
+      if(b._hit)return;b._hit=true;b.classList.add('hit');picks[at]=b._i; // show red briefly, then go on
+      setTimeout(()=>{if(!b.isConnected)return;if(at<S.qs.length-1){play(at+1);$('q').focus({preventScroll:true})}else done()},380)});
+    return b}));
+}
+stage.addEventListener('pointermove',e=>{ // run before the mouse arrives
+  if(e.pointerType!=='mouse')return;
+  const s=stage.getBoundingClientRect();
+  document.querySelectorAll('#btns .no').forEach(b=>{if(b._k!=='run')return;const r=b.getBoundingClientRect();
+    if(e.clientX>r.left-26&&e.clientX<r.right+26&&e.clientY>r.top-26&&e.clientY<r.bottom+26)dodge(b,e.clientX-s.left,e.clientY-s.top)});
+});
+function done(quiet){
+  stage.className='happy';$('btns').hidden=$('from').hidden=true;$('step').textContent='';
+  const A=S.qs.map((x,i)=>[x.q,(x.c[picks[i]]||x.c.find(c=>c[1]===1&&c[0].trim())||[''])[0]]);
+  const one=A.length<2;$('q').textContent=one?A[0][1]:S.m;$('msg').textContent=one?S.m:'';
+  $('sum').hidden=one;$('sum').replaceChildren(...A.map(([q,a])=>{const li=el('li','','');li.append(el('span','',q),el('b','',a));return li}));
+  const text=L().ans+'\n'+A.map(x=>x.join(' ')).join('\n'),sh=el('button','',L().share),ag=el('button','plain',L().again);
+  sh.onclick=async()=>{
+    if(navigator.share&&!framed){try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}}
+    try{await navigator.clipboard.writeText(text);$('msg').textContent=L().scopied}catch{$('msg').textContent=text}
+  };
+  ag.onclick=()=>play();$('end').replaceChildren(sh,ag);$('end').hidden=false;
+  if(quiet!==true&&!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<36;i++){
+    const b=el('i','bit','');b.style.cssText=`left:${Math.random()*100}%;background:${['#d92353','#ffd23f','#fff','#3b0a1a'][i%4]};animation-delay:${Math.random()*.9}s`;
+    b.onanimationend=()=>b.remove();stage.append(b)}
+}
+
+function save(i=0){try{localStorage.setItem('onlyyes2',JSON.stringify(S))}catch{}$('url').hidden=true;$('note').textContent=framed?L().host:'';play(i)}
+function boxes(){
+  const t=L();
+  $('qs').replaceChildren(...S.qs.map((Q,j)=>{
+    const box=el('div','box',''),iq=document.createElement('input');iq.type='text';iq.maxLength=140;iq.id='q'+j;iq.value=Q.q;iq.placeholder=t.q;iq.setAttribute('aria-label',t.q+' '+(j+1));
+    iq.oninput=()=>{Q.q=iq.value;save(j)};box.append(iq);
+    Q.c.forEach((c,i)=>{
+      const r=el('div','row',''),n=document.createElement('input');n.type='text';n.maxLength=60;n.value=c[0];n.id=`q${j}c${i}`;n.setAttribute('aria-label',`${t.q} ${j+1}, ${i+1}`);
+      n.oninput=()=>{c[0]=n.value;save(j)};
+      const k=el('select',c[1]===1?'can':'cant','');k.id=`k${j}c${i}`;k.setAttribute('aria-label',t.t);
+      k.append(...[[1,t.can],...Object.entries(t.tricks)].map(([v,x])=>{const o=el('option','',x);o.value=v;return o}));k.value=c[1];
+      k.onchange=()=>{c[1]=k.value==='1'?1:k.value;k.className=c[1]===1?'can':'cant';save(j)};
+      const d=el('button','del','×');d.setAttribute('aria-label',t.del);d.onclick=()=>{if(Q.c.length>1){Q.c.splice(i,1);boxes();save(j)}};
+      r.append(n,d,k);box.append(r)});
+    const foot=el('div','foot','');
+    if(Q.c.length<6){const a=el('button','soft',t.add);a.onclick=()=>{Q.c.push(['','run']);boxes();$(`q${j}c${Q.c.length-1}`).focus()};foot.append(a)}
+    if(S.qs.length>1){const a=el('button','plain',t.dq);a.onclick=()=>{S.qs.splice(j,1);boxes();save()};foot.append(a)}
+    box.append(foot);return box}));
+  $('addq').hidden=S.qs.length>9;
+}
+function form(){
+  const t=L();document.documentElement.lang=S.l;$('lang').textContent=t.other;
+  for(const[i,k]of Object.entries({lPre:'pre',lC:'c',addq:'nq',lM:'m',lN:'n',copy:'copy'}))$(i).textContent=t[k];
+  $('pre').replaceChildren(...t.pre_.map(([name,o])=>{const b=el('button','soft',name);b.onclick=()=>{S={...copyOf(o),n:S.n,l:S.l};form();save()};return b}));
+  $('im').value=S.m;$('in').value=S.n;boxes();
+}
+if(got){document.body.classList.add('receive');document.documentElement.lang=S.l;play();
+  if(isPlan){const f=$('flip');f.hidden=false;f.textContent=L().other;f.onclick=()=>{const end=!$('end').hidden;S=plan(S.l==='mn'?'en':'mn');document.documentElement.lang=S.l;f.textContent=L().other;end?done(true):play(at)}}
+}
+else{
+  let d=null;try{d=clean(JSON.parse(localStorage.getItem('onlyyes2')))}catch{}
+  if(d)S=d;
+  $('im').oninput=e=>{S.m=e.target.value;save()};
+  $('in').oninput=e=>{S.n=e.target.value;save()};
+  $('addq').onclick=()=>{S.qs.push({q:'',c:[['',1],['','run']]});boxes();$('q'+(S.qs.length-1)).focus()};
+  $('lang').onclick=()=>{ // translate an untouched idea, keep the person's own words
+    const words=o=>JSON.stringify([o.m,o.qs.map(x=>[x.q,x.c.map(c=>c[0])])]),was=L().pre_.findIndex(p=>words(p[1])===words(S)),old=S;
+    S.l=S.l==='en'?'mn':'en';
+    if(was>=0){S={...copyOf(L().pre_[was][1]),n:old.n,l:old.l};S.qs.forEach((x,a)=>x.c.forEach((c,b)=>c[1]=old.qs[a].c[b][1]))}
+    form();save()};
+  $('f').onsubmit=e=>e.preventDefault();
+  $('copy').onclick=async()=>{
+    const o=clean({...S,qs:S.qs.map(x=>({q:x.q,c:x.c.filter(c=>c[0].trim())}))});
+    if(!o){$('note').textContent=L().need;return}
+    if(framed){$('note').textContent=L().host;return}
+    const u=location.href.split('#')[0]+'#'+enc(o);$('url').value=u;$('url').hidden=false;
+    try{await navigator.clipboard.writeText(u);$('note').textContent=L().copied}catch{$('url').select();$('note').textContent=L().manual}
+  };
+  form();save();
+}
+addEventListener('hashchange',()=>location.reload());
+}
+</script>
+</body>
+</html>

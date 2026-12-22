@@ -43,6 +43,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;pad
 #sum{list-style:none;margin:0;padding:6px 20px;background:#fff;border-radius:16px;width:min(100%,400px);text-align:start}
 #sum li{padding:9px 0;overflow-wrap:anywhere}#sum li+li{border-top:2px dashed var(--pink)}
 #sum span{display:block;font-size:14px}#sum b{font-size:17px}
+.many #btns{flex-direction:column;gap:12px}.many #btns button{max-width:100%}
 .many svg,.happy svg{width:130px!important}
 .receive #stage{overflow:hidden auto}
 #flip{position:absolute;top:14px;right:14px;background:#fff;z-index:3;font-size:14px;padding:8px 14px}
@@ -113,14 +114,14 @@ document.getElementById('face').innerHTML=['calm','sad','glad'].map((c,m)=>`<g c
 }
 const T={
 en:{other:'Монгол',lang:'en',pre:'Start from an idea',q:'Question',c:'Questions, and what each choice does',can:'Can click',cant:'Cannot click',add:'Add a choice',t:'What a blocked choice does',m:'Message at the end',n:'Your name (optional)',copy:'Copy link for receiver',copied:'Link copied. Send it to your receiver.',manual:'Copy the link above and send it.',host:'This is a preview, so links cannot open from here. Upload index.html to Vercel, then make your link on that site.',need:'Every question needs text and at least one choice that can be clicked.',again:'Try again',share:'Send my answer',scopied:'Answer copied. Paste it in your chat.',from:'A question from ',ans:'My answers:',del:'Remove choice',
-tricks:{run:'Cannot click: runs away',shrink:'Cannot click: shrinks until it disappears',swap:'Cannot click: turns into the right answer'},beg:['Are you sure?','Think again','Really?','Too slow!','Not this one','Try the other one'],
+tricks:{run:'Cannot click: runs away',shrink:'Cannot click: shrinks until it disappears',swap:'Cannot click: swaps places with the right answer'},beg:['Are you sure?','Think again','Really?','Too slow!','Not this one','Try the other one'],
 nq:'Add a question',dq:'Remove question',pre_:[['Movie plan',{m:'The tickets are booked. See you there!',qs:[
 {q:'Can you watch a movie with me?',c:[['Yes',1],['No','run']]},
 {q:'Which movie?',c:[['The Hunger Games: Sunrise on the Reaping','shrink'],['Dune: Part Three',1],['Сайн уу, амьдрал минь: Зүрх уучил','run']]},
 {q:'Which cinema?',c:[['Tengis','run'],['Urgoo','swap'],['Cinema Next Skywing',1]]},
 {q:'What day and time?',c:[['Wed, Dec 23, 15:00','run'],['Wed, Dec 23, 22:30',1],['Thu, Dec 24, 19:00','shrink'],['Fri, Dec 25, 18:30','swap']]}]}],['Date',{q:'Will you go on a date with me?',c:[['Yes',1],['No',0]],t:'run',m:'I knew it! See you soon.'}],['Dinner',{q:'What are we eating tonight?',c:[['Hotpot',1],['Pizza',1],['I am on a diet',0]],t:'shrink',m:'Great choice. Be ready at 7!'}],['Who pays?',{q:'Who is paying for lunch today?',c:[['Me, of course',1],['You',0]],t:'swap',m:'So generous. Thank you!'}],['Sorry',{q:'Do you forgive me?',c:[['Yes',1],['Of course',1],['Never',0]],t:'run',m:'Thank you. You are the best.'}]]},
 mn:{other:'English',lang:'mn',pre:'Бэлэн санаанаас эхлэх',q:'Асуулт',c:'Асуултууд, сонголт бүр яах вэ',can:'Дарж болно',cant:'Дарж болохгүй',add:'Сонголт нэмэх',t:'Хориотой сонголт яах вэ',m:'Төгсгөлийн үг',n:'Таны нэр (заавал биш)',copy:'Илгээх холбоос хуулах',copied:'Холбоос хуулагдлаа. Хүндээ илгээгээрэй.',manual:'Дээрх холбоосыг хуулж илгээгээрэй.',host:'Энэ бол урьдчилсан харагдац тул эндээс холбоос ажиллахгүй. index.html файлыг Vercel дээр байршуулаад, тэр сайтаасаа холбоосоо үүсгээрэй.',need:'Асуулт бүр бичвэртэй, дарж болох сонголт дор хаяж нэгтэй байх ёстой.',again:'Дахин үзэх',share:'Хариултаа илгээх',scopied:'Хариулт хуулагдлаа. Чатандаа буулгаарай.',from:'Асуулт илгээсэн: ',ans:'Миний хариулт:',del:'Сонголт хасах',
-tricks:{run:'Дарж болохгүй: зугтана',shrink:'Дарж болохгүй: жижгэрсээр алга болно',swap:'Дарж болохгүй: зөв хариулт болж хувирна'},beg:['Итгэлтэй байна уу?','Дахиад бод доо','Үнэхээр үү?','Удаан байна!','Энэ биш ээ','Нөгөөг нь дар'],
+tricks:{run:'Дарж болохгүй: зугтана',shrink:'Дарж болохгүй: жижгэрсээр алга болно',swap:'Дарж болохгүй: зөв хариулттай байраа солино'},beg:['Итгэлтэй байна уу?','Дахиад бод доо','Үнэхээр үү?','Удаан байна!','Энэ биш ээ','Нөгөөг нь дар'],
 nq:'Асуулт нэмэх',dq:'Асуулт хасах',pre_:[['Киноны төлөвлөгөө',{m:'Тасалбараа захиалчихсан. Кинон дээр уулзъя!',qs:[
 {q:'Надтай хамт кино үзэх үү?',c:[['Тийм',1],['Үгүй','run']]},
 {q:'Ямар кино үзэх вэ?',c:[['The Hunger Games: Sunrise on the Reaping','shrink'],['Dune: Part Three',1],['Сайн уу, амьдрал минь: Зүрх уучил','run']]},
@@ -163,8 +164,14 @@ function dodge(b,x,y){
   const now=performance.now();if(now-(b._t||0)<180)return;b._t=now;
   tries++;stage.classList.add('nervous');
   if(b._k==='swap'){
-    const c=S.qs[at].c,i=c.findIndex(x=>x[1]===1&&x[0].trim());
-    b.className='ok';b.textContent=c[i][0];b._ok=true;b._until=now+350;b.tabIndex=0;b._i=i;return;
+    // trade places with the right answer, so it is what they press
+    const o=$('btns').querySelector('.ok');if(!o)return;
+    const was=[b.getBoundingClientRect(),o.getBoundingClientRect()],gap=document.createComment('');
+    b.replaceWith(gap);o.replaceWith(b);gap.replaceWith(o);
+    b.style.pointerEvents='none';setTimeout(()=>b.style.pointerEvents='',240);
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches)[b,o].forEach((e,i)=>{const n=e.getBoundingClientRect();
+      e.animate([{transform:`translate(${was[i].left+was[i].width/2-n.left-n.width/2}px,${was[i].top-n.top}px)`},{transform:'none'}],{duration:170,easing:'ease-out'})});
+    document.querySelectorAll('#btns .no').forEach(e=>{if(e._k==='run'&&e.style.transform)flee(e,x,y)});return;
   }
   if(b._k==='shrink'){
     b._s=(b._s||1)-.22;
@@ -183,7 +190,7 @@ function play(i=0){
   $('btns').replaceChildren(...cs.map(([t,ok,k])=>{
     const good=ok===1,b=el('button',good?'ok':'no',t);b._ok=good;b._k=ok;b._i=k;
     if(!good)b.tabIndex=-1;
-    const away=e=>{if(!b._ok){e.preventDefault();const s=stage.getBoundingClientRect();dodge(b,e.clientX-s.left,e.clientY-s.top)}};
+    const away=e=>{if(!b._ok){e.preventDefault();const s=stage.getBoundingClientRect();if(b._k==='swap'&&e.pointerType!=='mouse')shown=performance.now();dodge(b,e.clientX-s.left,e.clientY-s.top)}};
     b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')away(e)});
     b.addEventListener('pointerdown',away);
     b.addEventListener('click',e=>{if(!b._ok)return away(e);const n=performance.now();if(n<(b._until||0)||n-shown<350)return; // ignore a double tap carried over

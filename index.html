@@ -113,14 +113,14 @@ cat:m=>sh(48)+`<path d="M130 150q34-2 26-34q-3-11 7-15" fill="none" stroke="#f08
 document.getElementById('face').innerHTML=['calm','sad','glad'].map((c,m)=>`<g class="${c}">${D[CHAR](m)}</g>`).join('');
 }
 const T={
-en:{other:'Монгол',lang:'en',pre:'Start from an idea',q:'Question',c:'Questions, and what each choice does',can:'Can click',cant:'Cannot click',add:'Add a choice',t:'What a blocked choice does',m:'Message at the end',n:'Your name (optional)',copy:'Copy link for receiver',copied:'Link copied. Send it to your receiver.',manual:'Copy the link above and send it.',host:'This is a preview, so links cannot open from here. Upload index.html to Vercel, then make your link on that site.',need:'Every question needs text and at least one choice that can be clicked.',again:'Try again',share:'Send my answer',scopied:'Answer copied. Paste it in your chat.',from:'A question from ',ans:'My answers:',del:'Remove choice',
+en:{other:'Монгол',lang:'en',pre:'Start from an idea',q:'Question',c:'Questions, and what each choice does',can:'Can click',cant:'Cannot click',add:'Add a choice',t:'What a blocked choice does',m:'Message at the end',n:'Your name (optional)',copy:'Copy link for receiver',copied:'Link copied. Send it to your receiver.',manual:'Copy the link above and send it.',host:'This is a preview, so links cannot open from here. Upload index.html to Vercel, then make your link on that site.',need:'Every question needs text and at least one choice that can be clicked.',again:'Try again',from:'A question from ',del:'Remove choice',
 tricks:{run:'Cannot click: runs away',shrink:'Cannot click: shrinks until it disappears',swap:'Cannot click: swaps places with the right answer'},beg:['Are you sure?','Think again','Really?','Too slow!','Not this one','Try the other one'],
 nq:'Add a question',dq:'Remove question',pre_:[['Movie plan',{m:'The tickets are booked. See you there!',qs:[
 {q:'Can you watch a movie with me?',c:[['Yes',1],['No','run']]},
 {q:'Which movie?',c:[['The Hunger Games: Sunrise on the Reaping','shrink'],['Dune: Part Three',1],['Сайн уу, амьдрал минь: Зүрх уучил','run']]},
 {q:'Which cinema?',c:[['Tengis','run'],['Urgoo','swap'],['Cinema Next Skywing',1]]},
 {q:'What day and time?',c:[['Wed, Dec 23, 15:00','run'],['Wed, Dec 23, 22:30',1],['Thu, Dec 24, 19:00','shrink'],['Fri, Dec 25, 18:30','swap']]}]}],['Date',{q:'Will you go on a date with me?',c:[['Yes',1],['No',0]],t:'run',m:'I knew it! See you soon.'}],['Dinner',{q:'What are we eating tonight?',c:[['Hotpot',1],['Pizza',1],['I am on a diet',0]],t:'shrink',m:'Great choice. Be ready at 7!'}],['Who pays?',{q:'Who is paying for lunch today?',c:[['Me, of course',1],['You',0]],t:'swap',m:'So generous. Thank you!'}],['Sorry',{q:'Do you forgive me?',c:[['Yes',1],['Of course',1],['Never',0]],t:'run',m:'Thank you. You are the best.'}]]},
-mn:{other:'English',lang:'mn',pre:'Бэлэн санаанаас эхлэх',q:'Асуулт',c:'Асуултууд, сонголт бүр яах вэ',can:'Дарж болно',cant:'Дарж болохгүй',add:'Сонголт нэмэх',t:'Хориотой сонголт яах вэ',m:'Төгсгөлийн үг',n:'Таны нэр (заавал биш)',copy:'Илгээх холбоос хуулах',copied:'Холбоос хуулагдлаа. Хүндээ илгээгээрэй.',manual:'Дээрх холбоосыг хуулж илгээгээрэй.',host:'Энэ бол урьдчилсан харагдац тул эндээс холбоос ажиллахгүй. index.html файлыг Vercel дээр байршуулаад, тэр сайтаасаа холбоосоо үүсгээрэй.',need:'Асуулт бүр бичвэртэй, дарж болох сонголт дор хаяж нэгтэй байх ёстой.',again:'Дахин үзэх',share:'Хариултаа илгээх',scopied:'Хариулт хуулагдлаа. Чатандаа буулгаарай.',from:'Асуулт илгээсэн: ',ans:'Миний хариулт:',del:'Сонголт хасах',
+mn:{other:'English',lang:'mn',pre:'Бэлэн санаанаас эхлэх',q:'Асуулт',c:'Асуултууд, сонголт бүр яах вэ',can:'Дарж болно',cant:'Дарж болохгүй',add:'Сонголт нэмэх',t:'Хориотой сонголт яах вэ',m:'Төгсгөлийн үг',n:'Таны нэр (заавал биш)',copy:'Илгээх холбоос хуулах',copied:'Холбоос хуулагдлаа. Хүндээ илгээгээрэй.',manual:'Дээрх холбоосыг хуулж илгээгээрэй.',host:'Энэ бол урьдчилсан харагдац тул эндээс холбоос ажиллахгүй. index.html файлыг Vercel дээр байршуулаад, тэр сайтаасаа холбоосоо үүсгээрэй.',need:'Асуулт бүр бичвэртэй, дарж болох сонголт дор хаяж нэгтэй байх ёстой.',again:'Дахин үзэх',from:'Асуулт илгээсэн: ',del:'Сонголт хасах',
 tricks:{run:'Дарж болохгүй: зугтана',shrink:'Дарж болохгүй: жижгэрсээр алга болно',swap:'Дарж болохгүй: зөв хариулттай байраа солино'},beg:['Итгэлтэй байна уу?','Дахиад бод доо','Үнэхээр үү?','Удаан байна!','Энэ биш ээ','Нөгөөг нь дар'],
 nq:'Асуулт нэмэх',dq:'Асуулт хасах',pre_:[['Киноны төлөвлөгөө',{m:'Тасалбараа захиалчихсан. Кинон дээр уулзъя!',qs:[
 {q:'Надтай хамт кино үзэх үү?',c:[['Тийм',1],['Үгүй','run']]},
@@ -209,12 +209,8 @@ function done(quiet){
   const A=S.qs.map((x,i)=>[x.q,(x.c[picks[i]]||x.c.find(c=>c[1]===1&&c[0].trim())||[''])[0]]);
   const one=A.length<2;$('q').textContent=one?A[0][1]:S.m;$('msg').textContent=one?S.m:'';
   $('sum').hidden=one;$('sum').replaceChildren(...A.map(([q,a])=>{const li=el('li','','');li.append(el('span','',q),el('b','',a));return li}));
-  const text=L().ans+'\n'+A.map(x=>x.join(' ')).join('\n'),sh=el('button','',L().share),ag=el('button','plain',L().again);
-  sh.onclick=async()=>{
-    if(navigator.share&&!framed){try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}}
-    try{await navigator.clipboard.writeText(text);$('msg').textContent=L().scopied}catch{$('msg').textContent=text}
-  };
-  ag.onclick=()=>play();$('end').replaceChildren(sh,ag);$('end').hidden=false;
+  const ag=el('button','plain',L().again);
+  ag.onclick=()=>play();$('end').replaceChildren(ag);$('end').hidden=false;
   if(quiet!==true&&!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<36;i++){
     const b=el('i','bit','');b.style.cssText=`left:${Math.random()*100}%;background:${['#d92353','#ffd23f','#fff','#3b0a1a'][i%4]};animation-delay:${Math.random()*.9}s`;
     b.onanimationend=()=>b.remove();stage.append(b)}

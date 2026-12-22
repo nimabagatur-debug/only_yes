@@ -1,273 +1,1618 @@
-<!DOCTYPE html>
-<html lang="mn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Only yes</title>
-<meta name="claude:search" content="A playful question maker like the viral page where the No button runs away. It opens on a four-question movie invitation. An editing page at #edit lets the sender write questions, mark which choices can be clicked, and share a link. The receiver can only pick the allowed choices. Raspberry pink page with a popcorn character, in English and Mongolian.">
-<meta property="og:title" content="Танд нэг асуулт байна 💌">
-<meta property="og:description" content="Нээгээд хариултаа сонгоорой.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
-<style>
-:root{color-scheme:light;--red:#d92353;--pink:#ffd3de;--sun:#ffd23f;--ink:#3b0a1a;--white:#fff}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--red);color:var(--ink);font:16px/1.5 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;border:0;border-radius:14px;padding:10px 18px;font-weight:700}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
-header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:18px max(16px,calc((100vw - 1120px)/2));color:#fff}
-h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.05;font-weight:800}
-#lang{background:#fff;color:var(--ink);flex:none}
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:0 max(16px,calc((100vw - 1120px)/2)) 32px;align-items:start}
-.receive main{display:block;padding:0;height:100%}
-.receive header,.receive form{display:none}
-.receive #stage{height:100%;min-height:480px;border-radius:0}
-@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}}
-#stage{position:relative;overflow:hidden;background:var(--pink);border-radius:28px;height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;gap:16px}
-#stage svg{overflow:visible;width:min(210px,50%);flex:none}
-#stage h2{margin:0;font-size:clamp(24px,4vw,40px);line-height:1.12;font-weight:800;max-width:20ch;overflow-wrap:anywhere;text-wrap:balance}
-#stage p{margin:0;overflow-wrap:anywhere;max-width:40ch}
-#from{font-weight:500}
-#btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;min-height:60px}
-#btns button{font-size:18px;padding:12px 26px;max-width:260px;overflow-wrap:anywhere;transition:transform .22s cubic-bezier(.2,1.4,.5,1);touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.ok{background:#fff;z-index:1}.ok.hit{background:var(--red);color:#fff}
-.no{background:#fff;z-index:2}
-#step{font-weight:700;font-size:15px}
-#sum{list-style:none;margin:0;padding:6px 20px;background:#fff;border-radius:16px;width:min(100%,400px);text-align:start}
-#sum li{padding:9px 0;overflow-wrap:anywhere}#sum li+li{border-top:2px dashed var(--pink)}
-#sum span{display:block;font-size:14px}#sum b{font-size:17px}
-.many #btns{flex-direction:column;gap:12px}.many #btns button{max-width:100%}
-.many svg,.happy svg{width:130px!important}
-.receive #stage{overflow:hidden auto}
-#flip{position:absolute;top:14px;right:14px;background:#fff;z-index:3;font-size:14px;padding:8px 14px}
-#end{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-#end button{background:var(--ink);color:#fff}
-#end .plain{background:#fff;color:var(--ink)}
-.bit{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 2.6s linear forwards;pointer-events:none}
-@keyframes fall{to{transform:translateY(1100px) rotate(720deg)}}
-#face .sad,.happy #face .calm{display:none}
-.nervous #face .calm{display:none}.nervous #face .sad{display:inline}
-.happy #face .sad{display:none}#face .glad{display:none}.happy #face .glad{display:inline}
-</style>
-<header><h1 id="ttl">Only yes</h1><button id="lang" type="button">Монгол</button></header>
-<main>
-<section id="stage" aria-live="polite">
-<button id="flip" type="button" hidden></button>
-<svg viewBox="0 14 180 168" id="face" aria-hidden="true"></svg>
-<p id="step"></p><p id="from"></p><h2 id="q" tabindex="-1" style="outline:0"></h2><div id="btns"></div><ul id="sum" hidden></ul><p id="msg"></p><div id="end" hidden></div>
-</section>
-<style>
-form{background:#fff;border-radius:28px;padding:22px;display:grid;gap:16px}
-label,.lab{font-weight:700;display:block;margin-bottom:6px}
-form input[type=text],select{width:100%;min-height:46px;border:2px solid #e9b5c2;border-radius:12px;padding:8px 12px;background:#fff}
-.box{border:2px solid var(--pink);border-radius:18px;padding:12px;margin-bottom:12px}
-.box>input{margin-bottom:10px;font-weight:700}.box .foot{display:flex;flex-wrap:wrap;gap:8px}.box .foot button{font-size:14px;padding:8px 14px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px 8px;margin-bottom:14px}
-.row select{grid-column:1/-1;font-weight:700;font-size:15px;min-height:44px;border:0}.row option{background:#fff;color:var(--ink)}
-.row button{padding:8px 12px;font-size:14px}
-.can{background:var(--red);color:#fff}.cant{background:var(--pink)}.del{background:none;font-size:20px!important}
-.soft{background:var(--pink)}
-#pre{display:flex;flex-wrap:wrap;gap:8px}#pre button{font-size:14px;padding:8px 14px}
-#copy{background:var(--sun);font-size:18px;min-height:54px;width:100%}
-#note{margin:0;font-size:14px}
-#url{margin-top:8px}
-</style>
-<form id="f" autocomplete="off">
-<div><span class="lab" id="lPre"></span><div id="pre"></div></div>
-<div><span class="lab" id="lC"></span><div id="qs"></div><button type="button" class="soft" id="addq"></button></div>
-<div><label for="im" id="lM"></label><input type="text" id="im" maxlength="200"></div>
-<div><label for="in" id="lN"></label><input type="text" id="in" maxlength="40"></div>
-<div><button type="button" id="copy"></button><input type="text" id="url" readonly hidden aria-label="Link"></div>
-<p id="note" role="status"></p>
-</form>
-</main>
-<script>
-{
-const CHAR='pop'; // pop, tix, clap or cat
-{
-const K='#3b0a1a',R='#d92353',Y='#ffd23f',W='#fff';
-const face=(m,x,y,d)=>{const a=x-d,b=x+d;
- const cheeks=`<g fill="#ff9db5"><ellipse cx="${a-9}" cy="${y+13}" rx="8" ry="5.5"/><ellipse cx="${b+9}" cy="${y+13}" rx="8" ry="5.5"/></g>`;
- const eye=(cx,s)=>`<circle cx="${cx}" cy="${y}" r="${s}" fill="${K}"/><circle cx="${cx+2.5}" cy="${y-3}" r="${s*.36}" fill="#fff"/>`;
- const st=`fill="none" stroke="${K}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"`;
- if(m===0)return cheeks+eye(a,7)+eye(b,7)+`<path d="M${x-8} ${y+11}q8 8 16 0" ${st}/>`;
- if(m===1)return cheeks+eye(a,8.5)+eye(b,8.5)+`<path d="M${a-9} ${y-13}q6-7 13-7M${b+9} ${y-13}q-6-7-13-7" ${st}/><path d="M${x-7} ${y+17}q7-7 14 0" ${st}/><path d="M${b+20} ${y-22}q9 12 0 15q-9-3 0-15z" fill="#6cc5f0"/>`;
- return cheeks+`<path d="M${a-7} ${y+2}q7-10 14 0M${b-7} ${y+2}q7-10 14 0" ${st}/><path d="M${x-11} ${y+9}h22q-2 15-11 15t-11-15z" fill="${K}"/><path d="M${x-6} ${y+20}q6-6 12 0q-6 6-12 0z" fill="#ff7d9b"/>`};
-const legs=(a,b,y)=>`<path d="M${a} ${y}v14h-7M${b} ${y}v14h7" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
-const arms=(m,a,b,y)=>`<path d="${m===2?`M${a} ${y}q-16-6-18-24M${b} ${y}q16-6 18-24`:m===1?`M${a} ${y}q-14 0-10-14M${b} ${y}q14 0 10-14`:`M${a} ${y}q-12 4-13 16M${b} ${y}q12 4 13 16`}" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round"/>`;
-const sh=w=>`<ellipse cx="90" cy="172" rx="${w}" ry="6" fill="#f0a3b6"/>`;
-const D={
-pop:m=>{const p=[[52,56,15],[73,44,17],[97,40,18],[120,50,16],[133,60,11],[62,64,14],[88,58,17],[112,64,15]];
- return sh(46)+legs(74,106,154)+arms(m,48,132,108)+p.map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${i%3?'#fff3c4':'#ffe28a'}"/><path d="M${x-5} ${y-3}q5 6 9-1" fill="none" stroke="#e0a800" stroke-width="2.5" stroke-linecap="round"/>`).join('')
- +`<path d="M42 68h96l-10 90h-76z" fill="${W}"/><path d="M42 68h16l3 90h-9zM74 68h11l1 90h-9zM95 68h11l-3 90h-9zM122 68h16l-10 90h-9z" fill="${R}"/><ellipse cx="90" cy="112" rx="38" ry="30" fill="#fff"/><path d="M39 64q8.500 8 17 0t17 0 17 0 17 0 17 0 17 0v9h-102z" fill="${W}"/>`+face(m,90,106,16)},
-tix:m=>sh(58)+legs(70,110,142)+arms(m,20,160,102)+`<g transform="rotate(-4 90 98)"><path d="M24 54h132q6 0 6 6v22a14 14 0 0 0 0 28v26q0 6-6 6h-132q-6 0-6-6v-26a14 14 0 0 0 0-28v-22q0-6 6-6z" fill="${Y}"/><path d="M18 128v8q0 6 6 6h132q6 0 6-6v-8z" fill="#f2b81f"/><path d="M44 60v76M136 60v76" stroke="#c98f00" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M90 60l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="${R}"/>`+face(m,90,99,19)+`</g>`,
-clap:m=>sh(54)+legs(72,108,150)+arms(m,34,146,112)+`<rect x="32" y="72" width="116" height="80" rx="10" fill="#5a2140"/><path d="M32 128h116v14q0 10-10 10h-96q-10 0-10-10z" fill="#47162f"/><rect x="42" y="80" width="96" height="62" rx="8" fill="#fff"/><g transform="rotate(${m===2?-24:m===1?-3:-13} 36 70)"><rect x="32" y="50" width="116" height="20" rx="5" fill="#fff"/><path d="M44 50h16l-10 20h-16zM76 50h16l-10 20h-16zM108 50h16l-10 20h-16zM139 50h4q5 0 5 5v1l-7 14h-12z" fill="${R}"/></g><circle cx="38" cy="70" r="4" fill="${Y}"/>`+face(m,90,107,18),
-cat:m=>sh(48)+`<path d="M130 150q34-2 26-34q-3-11 7-15" fill="none" stroke="#f08a24" stroke-width="11" stroke-linecap="round"/><path d="M48 168q-6-52 42-52t42 52z" fill="#ff9f3f"/><path d="M68 168q-2-34 22-34t22 34z" fill="#fff1dc"/><path d="M42 72q-6-38 2-42q12 2 30 22zM138 72q6-38-2-42q-12 2-30 22z" fill="#ff9f3f"/><path d="M50 58q-2-14 0-18q6 3 14 13zM130 58q2-14 0-18q-6 3-14 13z" fill="#ffb3c5"/><ellipse cx="90" cy="86" rx="54" ry="44" fill="#ff9f3f"/><path d="M90 42v15M76 44l3 11M104 44l-3 11" stroke="#d96f10" stroke-width="5" stroke-linecap="round"/><ellipse cx="90" cy="104" rx="27" ry="19" fill="#fff1dc"/><path d="M34 88l-14-4M34 98l-14 3M146 88l14-4M146 98l14 3" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`+face(m,90,86,24)+`<path d="M85 93h10l-5 5z" fill="${R}"/>`+(m===2?`<path d="M56 134q-14-6-12-20M124 134q14-6 12-20" stroke="#ff9f3f" stroke-width="13" stroke-linecap="round" fill="none"/>`:`<ellipse cx="74" cy="166" rx="12" ry="7" fill="#fff1dc"/><ellipse cx="106" cy="166" rx="12" ry="7" fill="#fff1dc"/>`)};
-document.getElementById('face').innerHTML=['calm','sad','glad'].map((c,m)=>`<g class="${c}">${D[CHAR](m)}</g>`).join('');
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff8f4"><meta name="description" content="Create a tiny playful question and send a little joy."><title>OnlyYes — Make someone's day</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fffaf7;color:#392b35;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px}button,input,textarea,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #9856c5;outline-offset:3px}a{color:inherit;text-decoration:none}[hidden]{display:none!important}.wrap{max-width:1200px;width:calc(100% - 64px);margin:auto}header{border-bottom:1px solid #efe6e1;background:#fffaf7}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:inline-flex;align-items:center;gap:3px;font-size:29px;font-weight:850;letter-spacing:-2px;white-space:nowrap}.brand span:not(.brandmark){color:#e65378}.brand b{color:#e65378}.brandmark{display:grid;place-items:center;width:32px;height:32px;background:#e65378;color:#fff;border-radius:11px;font-size:19px;letter-spacing:0;margin-right:5px;transform:rotate(-8deg)}.navlinks,.navright{display:flex;align-items:center;gap:26px}.navlinks a,.plain,.lang{font-size:14px;font-weight:650;color:#63535c}.plain,.lang{background:none;border:0;padding:8px}.navlinks a:hover,.plain:hover{color:#d84570}.btn{border:0;background:#e64e77;color:#fff;font-weight:750;border-radius:12px;padding:13px 22px;box-shadow:0 4px 0 #b9365a;transition:transform .15s,background .15s;white-space:nowrap}.btn:hover{background:#d83e68;transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b9365a}.small{font-size:14px;padding:11px 16px}.big{font-size:16px;padding:16px 24px}.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:44px;padding:72px 0 63px}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:800;color:#bc5674;display:flex;align-items:center;gap:8px}.eyebrow span:first-child{font-size:18px}.intro h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(48px,5.8vw,82px);line-height:.99;letter-spacing:-3.8px;margin:20px 0 24px;font-weight:500}.intro h1 em{color:#df5078;font-weight:500}.intro p,.edithead p{font-size:18px;color:#756670;line-height:1.65;max-width:460px}.heroactions{display:flex;align-items:center;gap:24px;margin:30px 0 25px}.secondary{font-weight:700;color:#92536b;font-size:14px;background:transparent;border:0;padding:9px 0;border-bottom:1px solid #e4acbd}.tiny{display:flex;gap:20px;font-size:13px;color:#8a7882}.heroart{height:490px;background:#f8dbe4;border-radius:36px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid #f3ccd8}.orbit{position:absolute;width:500px;height:500px;border:1px solid #fff6f8;border-radius:100%;pointer-events:none}.orbit.two{width:650px;height:650px}.deco{position:absolute;color:#e98ca7;font-size:28px}.d1{top:12%;left:12%}.d2{right:8%;top:13%;font-size:43px;transform:rotate(16deg)}.d3{bottom:15%;left:8%;font-size:42px}.d4{right:10%;bottom:18%;transform:rotate(16deg)}.sticker{position:absolute;right:9%;top:10%;z-index:2;border-radius:50%;background:#fff0a8;color:#73532b;font-weight:900;font-size:14px;line-height:1.1;display:flex;align-items:center;justify-content:center;width:74px;height:74px;transform:rotate(14deg);box-shadow:0 4px 0 #e8c775}.sticker span{font-size:20px}.artnote{position:absolute;bottom:20px;font-size:13px;color:#9d586c;font-weight:650}.game-card{--accent:#e64e77;--ink:#593747;--paper:#fff9fb;background:var(--paper);color:var(--ink);border:1px solid #fff;border-radius:28px;position:relative;width:min(340px,88%);min-height:372px;padding:26px 21px 16px;box-shadow:0 18px 50px #a24f7029;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}.game-card[data-theme="lavender"]{--accent:#9166c6;--ink:#4a3769;--paper:#f8f3ff}.game-card[data-theme="peach"]{--accent:#df8154;--ink:#78482e;--paper:#fff3e8}.game-card[data-theme="mint"]{--accent:#448e7c;--ink:#376b5a;--paper:#edfbf5}.game-card .to{font-size:13px;font-weight:700;opacity:.68;min-height:17px}.mascot{font-size:74px;line-height:1.17;display:grid;place-items:center;position:relative;width:125px;height:110px;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 5px 0 #d2a0a32b)}.mascot:after{content:"✦";font-size:22px;color:#eea6ba;position:absolute;right:0;top:2px}.game-card h3{font-family:Georgia,serif;font-size:30px;line-height:1.1;font-weight:600;margin:9px 0 8px;max-width:100%;overflow-wrap:anywhere}.gamehint{height:34px;font-size:13px;opacity:.65;display:grid;place-items:center}.playarea{width:100%;height:98px;position:relative;display:flex;justify-content:center;align-items:flex-start;gap:12px;padding-top:8px}.gameyes,.gameno{font-weight:750;border-radius:11px;padding:11px 14px;max-width:48%;overflow-wrap:anywhere;font-size:14px;transition:transform .16s}.gameyes{background:var(--accent);color:white;border:0;z-index:2;box-shadow:0 3px 0 #0002}.gameno{background:transparent;color:var(--ink);border:1px solid #a58f9a80;z-index:3}.exit{border:0;background:transparent;color:var(--ink);font-size:12px;text-decoration:underline;opacity:.7;padding:4px}.from{font-size:13px;opacity:.65;margin:5px 0}.celebrate{font-size:72px;animation:bob 1.2s ease infinite}.confetti{position:absolute;top:-10px;width:7px;height:12px;pointer-events:none;animation:fall 2s linear forwards}.section{padding:24px 0 64px}.sectionheading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:25px}h2{font-family:Georgia,serif;font-size:39px;font-weight:500;letter-spacing:-1.5px;margin:8px 0}.filters{display:flex;gap:6px;flex-wrap:wrap}.filter{background:transparent;color:#786772;border:1px solid transparent;padding:9px 14px;font-size:14px;border-radius:20px;font-weight:650}.filter.active{background:#fbe0e9;color:#a8375b;border-color:#f1bbcd}.templategrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.template{border:1px solid #eee0dc;border-radius:20px;overflow:hidden;background:white;text-align:left;padding:0;box-shadow:0 5px 20px #59374708;transition:transform .2s;display:flex;flex-direction:column}.template:hover{transform:translateY(-5px)}.templateart{height:138px;display:grid;place-items:center;font-size:62px;background:var(--card);position:relative}.templateart:after,.templateart:before{content:"✦";position:absolute;color:#fff8;font-size:25px;top:17%;right:22%}.templateart:before{top:65%;right:auto;left:20%;font-size:17px}.templatebody{padding:16px;width:100%;flex:1;display:flex;flex-direction:column;gap:8px}.category{font-size:12px;color:#b05d77;font-weight:750}.template h3{font-size:17px;margin:0;line-height:1.3;font-weight:750}.use{font-size:13px;font-weight:700;color:#b54468;margin-top:4px}.how{border-radius:24px;background:#f5eeeb;padding:32px;display:grid;grid-template-columns:1fr 2fr;gap:28px;margin-bottom:60px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.steps article>span{font-size:28px;color:#de5a7c}.steps h3{font-size:16px;margin:8px 0}.steps p{font-size:14px;color:#786772;line-height:1.5;margin:0}footer{border-top:1px solid #eee0dc;padding:25px 0 35px;display:flex;align-items:center;justify-content:space-between;color:#887680;font-size:14px}.editor{max-width:1050px;padding:32px 0 70px}.edithead h1{font-family:Georgia,serif;font-weight:500;font-size:48px;letter-spacing:-2px;margin:12px 0}.edithead p{margin:0 0 28px;max-width:none}.editgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}.formcard,.preview{border:1px solid #eee0dc;border-radius:24px;background:#fff;padding:26px}.formcard form{display:grid;gap:18px}.formcard label{display:grid;gap:7px;min-width:0;font-size:14px;font-weight:700}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}input,textarea,select{width:100%;border:1px solid #e5d6da;border-radius:10px;background:#fffaf9;color:#392b35;padding:11px 12px;resize:vertical}textarea{min-height:75px}.themes{display:flex;gap:10px;flex-wrap:wrap}.themeopt{width:46px;height:46px;border:2px solid transparent;border-radius:12px;font-size:18px}.themeopt.selected{border-color:#593747;box-shadow:0 0 0 2px #fff inset}.publish{width:100%;margin-top:4px}.preview{position:sticky;top:20px;background:#fae1e8;display:flex;align-items:center;flex-direction:column;min-height:490px;justify-content:space-between}.previewhead{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:16px}.preview .game-card{width:min(340px,100%);margin:auto}.shareline{display:flex;gap:8px}.shareline input{min-width:0}.sharelinks{display:flex;gap:20px;margin:8px 0}.muted{font-size:13px;color:#786772}.recipient-stage{min-height:75vh;display:grid;place-content:center;justify-items:center;gap:25px;padding:35px 16px;background:radial-gradient(circle,#fbdde7 0%,#fffaf7 73%)}.recipient-stage .game-card{width:min(430px,calc(100vw - 32px));min-height:490px}.recipient-stage .game-card h3{font-size:36px}.recipient-stage .mascot{font-size:90px;height:140px}dialog{width:min(520px,90vw);border:1px solid #e7d6da;border-radius:20px;padding:25px;color:inherit}dialog::backdrop{background:#392b3566}.dialoghead{display:flex;align-items:center;justify-content:space-between}.saveditem{border-bottom:1px solid #eee0dc;padding:13px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}.saveditem strong{overflow-wrap:anywhere}.savedactions{display:flex;gap:8px;flex-shrink:0}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#392b35;color:#fff;border-radius:12px;padding:12px 18px;z-index:10;display:none;max-width:90vw}@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}@keyframes fall{to{transform:translateY(460px) rotate(540deg);opacity:0}}@media(max-width:960px){.navlinks{gap:14px}.navright{gap:8px}.hero{gap:20px}.templategrid{grid-template-columns:repeat(2,1fr)}.heroactions{gap:12px;flex-wrap:wrap}.heroart{height:440px}.how{grid-template-columns:1fr}.wrap{width:calc(100% - 40px)}}@media(max-width:680px){.nav{height:65px}.brand{font-size:25px}.brandmark{width:28px;height:28px}.navlinks{display:none}.navright .btn{padding:9px 11px;font-size:12px}.lang{padding:4px}.hero{grid-template-columns:1fr;padding:39px 0 34px;gap:34px}.intro h1{font-size:58px;letter-spacing:-2.5px}.intro p{font-size:16px}.heroart{height:420px;border-radius:23px}.game-card{min-height:340px}.sticker{top:8%;right:7%;width:58px;height:58px;font-size:12px}.artnote{bottom:10px}.sectionheading{align-items:flex-start;flex-direction:column;gap:12px}.section{padding-top:25px;padding-bottom:35px}h2{font-size:34px}.templategrid{gap:12px}.templateart{height:112px;font-size:49px}.templatebody{padding:12px}.template h3{font-size:15px}.steps{grid-template-columns:1fr;gap:18px}.how{padding:20px;margin-bottom:35px}.editgrid{grid-template-columns:1fr}.preview{position:static;min-height:430px}.formcard,.preview{padding:18px}.edithead h1{font-size:39px}.formrow{grid-template-columns:1fr}footer{gap:15px;flex-wrap:wrap}.filter{padding:7px 10px;font-size:13px}.tiny{gap:12px}.game-card .mascot{font-size:67px;height:90px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.modebox{display:grid;gap:8px}.mode-label{font-size:14px;font-weight:750}.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#f5edef;padding:5px;border-radius:12px}.mode-switch button{border:0;background:transparent;color:#756670;border-radius:9px;padding:12px 7px;font-size:14px;font-weight:750}.mode-switch button.active{background:white;color:#b33d65;box-shadow:0 2px 7px #392b3514}.follow-section{border-top:1px solid #eee0dc;padding-top:16px;display:grid;gap:12px}.followhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.followhead h3{margin:0;font-size:17px}.followhead p{font-size:13px;margin:5px 0;color:#786772}.follow-step{border:1px solid #e9dce0;border-radius:13px;padding:12px;background:#fffaf9;display:grid;gap:10px;margin-bottom:10px}.stephead{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:750;color:#936079}.stephead button{border:0;background:none;color:#846372;padding:6px}.add-step{border:1px dashed #d995ad;background:#fff5f8;color:#a8375b;border-radius:10px;padding:12px;font-weight:700}.game-progress{font-size:13px;font-weight:700;color:var(--ink);opacity:.8;margin-bottom:10px}.progress-track{width:100%;height:5px;border-radius:10px;background:#a58f9a28;margin-bottom:15px;overflow:hidden}.progress-track i{display:block;height:100%;background:var(--accent);border-radius:10px}.follow-answer{width:100%;display:grid;gap:10px;margin:15px 0}.follow-answer input{background:white;min-height:45px;color:var(--ink)}.follow-choice{border:1px solid #99708055;background:white;border-radius:10px;padding:12px;font-weight:650;color:var(--ink);overflow-wrap:anywhere}.follow-choice:hover{border-color:var(--accent);color:var(--accent)}.follow-choice:focus-visible{outline-color:var(--accent)}.game-nav{display:flex;justify-content:center;gap:15px;align-items:center;flex-wrap:wrap;margin-top:8px}.game-nav button{width:auto;max-width:none}.game-card .follow-title{font-size:28px}.plan-summary{width:100%;text-align:left;display:grid;gap:5px;margin:12px 0 17px;max-height:240px;overflow-y:auto}.plan-row{padding:9px 10px;background:#ffffffa0;border-radius:9px;overflow-wrap:anywhere}.plan-row small{display:block;color:var(--ink);opacity:.75;font-size:12px}.plan-row strong{font-size:15px}.game-card .summary-title{font-size:28px}.game-card .gameyes{max-width:100%}.playarea .gameyes{max-width:48%}.game-card{min-height:372px}.recipient-stage .game-card{max-height:none}.formcard textarea.follow-options{min-height:90px}.preview .game-card{margin-top:15px;margin-bottom:15px} @media(max-width:680px){.game-card .follow-title,.game-card .summary-title{font-size:26px}.followhead{gap:4px}.mode-switch button{font-size:13px}}
+
+.rule-note{font-size:13px;line-height:1.45;color:#786772;margin:0}.option-list{display:grid;gap:9px}.option-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.option-row input{flex:1 1 126px;min-width:100px}.right-toggle{font-size:12px;color:#8e5369;border:1px solid #e5ccd5;background:#fff;border-radius:9px;padding:10px 8px;white-space:nowrap}.right-toggle.picked{background:#fbe2e9;border-color:#d47698;color:#9e3157;font-weight:750}.remove-option{border:0;background:none;color:#8e5369;padding:8px;font-size:15px}.remove-option:disabled,.add-step:disabled{opacity:.4;cursor:not-allowed}.follow-answer .follow-choice{transition:transform .16s;position:relative}.follow-answer{padding:0 8px}.gamehint:empty{display:none}.game-card .follow-title{overflow-wrap:anywhere}.follow-answer .follow-choice{width:100%}.follow-step{margin:0 0 10px}.game-card .follow-answer{max-height:320px;overflow-y:auto;padding-bottom:6px}.game-card .follow-answer .follow-answer{max-height:none;overflow:visible;padding:0;margin:0}.game-card .follow-answer .follow-choice{flex-shrink:0}.preview{min-height:490px}.preview .game-card{max-width:100%} @media(max-width:680px){.right-toggle{font-size:11px;padding:9px 6px}.option-row{gap:5px}.option-row input{min-width:85px}}
+.shuffle-setting{display:flex!important;flex-direction:row;align-items:center;gap:10px!important}.shuffle-setting input{width:19px;height:19px;accent-color:#df5078}.photo-preview{display:flex;align-items:center;gap:12px}.photo-preview img,.invitation-photo{width:94px;height:94px;object-fit:cover;border-radius:18px;border:2px solid #fff;box-shadow:0 3px 10px #392b351c}.welcome-message{font-size:14px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap;margin:8px 0}.response-tag{font-size:12px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin:8px 0}.response-rows{max-height:none}.response-rows .plan-row{border:1px solid #a58f9a22;background:#ffffffb3}.qr-panel{display:grid;justify-items:center;gap:10px;width:100%;padding:16px 8px;margin-top:16px;background:#fff;border:1px solid #eadbe1;border-radius:14px;text-align:center;overflow:hidden;color:#392b35}.qr-panel:empty{display:none}.qr-canvas{width:min(100%,270px);height:auto;image-rendering:pixelated;background:white;border:1px solid #eee;padding:0}.qr-panel .muted{margin:0;max-width:100%}.qr-panel .game-nav{margin:0}.qr-panel strong{font-size:14px}.game-card .qr-panel{flex-shrink:0}.game-card .response-rows{max-height:260px}.recipient-stage .response-rows{max-height:none}.preview .game-card{max-height:780px;overflow-y:auto}.heroart .game-card .qr-panel{display:none}.fun-spin{animation:fun-spin .55s ease}.fun-shake{animation:fun-shake .45s ease}.fun-bounce{animation:fun-bounce .55s ease}.fun-fade{animation:fun-fade 1s ease}.fun-flip{animation:fun-flip .65s ease}@keyframes fun-spin{to{transform:rotate(360deg)}}@keyframes fun-shake{20%,60%{transform:translateX(12px)}40%,80%{transform:translateX(-12px)}}@keyframes fun-bounce{35%{transform:translateY(-20px) scale(.94)}70%{transform:translateY(5px) scale(1.05)}}@keyframes fun-fade{35%,70%{opacity:.08}}@keyframes fun-flip{to{transform:rotateX(360deg)}}
+.picture-editor-option{border:1px solid #e7dce1;border-radius:12px;background:#fff;padding:9px;display:grid;gap:8px}.option-photo-editor{display:flex;align-items:center;gap:12px;min-width:0}.option-thumb{width:64px;height:64px;object-fit:cover;border-radius:9px;background:#f8e7ed;flex-shrink:0}.option-thumb.placeholder{display:grid;place-items:center;font-size:25px;color:#bd7390}.option-photo-controls{display:grid;gap:5px;min-width:0;flex:1}.option-photo-controls input{font-size:12px;max-width:100%;padding:5px}.option-photo-controls .secondary{align-self:flex-start;font-size:12px;width:fit-content}.follow-answer.picture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:360px;overflow-y:auto}.follow-choice.picture-choice{padding:7px;display:flex;flex-direction:column;gap:7px;align-items:center;justify-content:flex-start;min-height:116px}.answer-photo,.missing-answer-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#f7ebf0}.missing-answer-photo{display:grid;place-items:center;font-size:29px;color:#c68ca1}.answer-label{overflow-wrap:anywhere;max-width:100%;line-height:1.25}.picture-choice .answer-label{font-size:13px}.response-rows .plan-row{display:flex;gap:12px;align-items:center}.response-thumb{width:58px;height:58px;object-fit:cover;border-radius:9px;flex-shrink:0}.response-detail{min-width:0;flex:1}.game-card{isolation:isolate}.motion-decor{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:-1;opacity:.36}.motion-particle{position:absolute;font-size:var(--particle-size);color:var(--accent);animation-duration:var(--particle-duration);animation-delay:var(--particle-delay);animation-iteration-count:infinite;animation-timing-function:ease-in-out;pointer-events:none}.motion-hearts .motion-particle{animation-name:float-heart}.motion-sparkles .motion-particle{animation-name:twinkle-star}.motion-confetti .motion-particle{animation-name:drift-confetti}.motion-confetti .motion-particle:nth-child(3n){color:#edac75}.motion-confetti .motion-particle:nth-child(3n+1){color:#ad80ce}@keyframes float-heart{0%,100%{transform:translateY(9px) rotate(-9deg);opacity:.3}50%{transform:translateY(-16px) rotate(12deg);opacity:.8}}@keyframes twinkle-star{0%,100%{transform:scale(.45);opacity:.12}50%{transform:scale(1.2) rotate(35deg);opacity:.9}}@keyframes drift-confetti{0%{transform:translateY(-20px) rotate(-60deg);opacity:0}20%,80%{opacity:.8}100%{transform:translateY(55px) rotate(180deg);opacity:0}}@media(prefers-reduced-motion:reduce){.motion-decor{display:none}}@media(max-width:480px){.picture-choice .answer-label{font-size:12px}.option-photo-editor{gap:7px}.option-thumb{width:55px;height:55px}}
+</style></head>
+<body><header><nav class="nav wrap"><a class="brand" href="#"><span class="brandmark">♥</span> only<span>yes</span><b>.</b></a><div class="navlinks"><a href="#templates" data-t="templates">Templates</a><a href="#how" data-t="how">How it works</a><button class="plain" id="saved" data-t="saved">My questions</button></div><div class="navright"><button class="lang" id="language" aria-label="Change language">EN ▾</button><button class="btn small" data-create data-t="create">Create a question</button></div></nav></header>
+<main id="home"><section class="hero wrap"><div class="intro"><div class="eyebrow"><span>♡</span> <span data-t="eyebrow">A LITTLE MISCHIEF. A LOT OF LOVE.</span></div><h1 data-t="hero">Some questions<br>have only one<br><em>right answer.</em></h1><p data-t="intro">Make a cute, playful little question for someone special. The “no” button has a mind of its own.</p><div class="heroactions"><button class="btn big" data-create><span>✦</span> <span data-t="start">Make my question</span></button><a href="#templates" class="secondary" data-t="browse">Explore templates</a></div><div class="tiny"><span>✓ <span data-t="free">Free to play</span></span><span>✓ <span data-t="signup">No sign-up needed</span></span></div></div><div class="heroart"><div class="orbit one"></div><div class="orbit two"></div><span class="deco d1">✦</span><span class="deco d2">♡</span><span class="deco d3">✧</span><span class="deco d4">♥</span><div class="sticker">TRY<br>ME! <span>♡</span></div><div id="demo" class="game-card"></div><div class="artnote" data-t="try">Go on, try tapping “No”. 😉</div></div></section>
+<section id="templates" class="section wrap"><div class="sectionheading"><div><div class="eyebrow" data-t="ready">READY TO SEND</div><h2 data-t="choose">Pick your kind of cute.</h2></div><div class="filters" id="filters"></div></div><div class="templategrid" id="templategrid"></div></section>
+<section id="how" class="how wrap"><div><div class="eyebrow" data-t="easy">MADE WITH LOVE</div><h2 data-t="howtitle">From idea to smile.</h2></div><div class="steps"><article><span>✎</span><h3 data-t="step1">Make it yours</h3><p data-t="step1d">Pick a template or write your own question.</p></article><article><span>♡</span><h3 data-t="step2">Send a little surprise</h3><p data-t="step2d">Share your unique link with your favorite person.</p></article><article><span>✦</span><h3 data-t="step3">Let them play</h3><p data-t="step3d">Watch the silly buttons turn a question into a smile.</p></article></div></section></main>
+<main id="creator" hidden><div class="editor wrap"><div class="edithead"><button class="plain back" data-home>‹ <span data-t="back">Back to home</span></button><h1 data-t="make">Make a little magic.</h1><p data-t="makeinfo">Customize your question, try it out, and send the link.</p></div><div class="editgrid"><div class="formcard"><form id="questionform"><div class="modebox"><span class="mode-label" data-t="invitationMode">Invitation mode</span><div class="mode-switch" role="group" aria-label="Invitation mode"><button type="button" id="singleMode" class="active" data-t="singleMode">Single question</button><button type="button" id="multiMode" data-t="multiMode">Multiple questions</button></div></div><div id="firstQuestion"></div><section id="followSection" class="follow-section" hidden><div class="followhead"><div><h3 data-t="followups">Follow-up questions</h3><p data-t="followinfo">Let them choose the details of your plan.</p></div><button type="button" class="secondary" id="moviePreset" data-t="moviePreset">Movie date preset</button></div><div id="followList"></div><button type="button" class="add-step" id="addStep" data-t="addStep">+ Add a question</button></section><label><span data-t="recipient">To (optional)</span><input name="to" maxlength="40" placeholder="Someone special"></label><label><span data-t="welcome">Opening message (optional)</span><textarea name="welcome" maxlength="240"></textarea></label><label><span data-t="photo">Invitation photo (optional)</span><input type="file" id="photoInput" accept="image/png,image/jpeg,image/webp,image/gif"><span class="muted" data-t="photoHint">A small photo is embedded in the link; anyone with the link can see it.</span></label><div id="photoPreview" class="photo-preview" hidden><img id="photoThumb" alt="Invitation photo"><button type="button" class="secondary" id="removePhoto" data-t="removePhoto">Remove photo</button></div><label><span data-t="expires">Link expiration (optional, local time)</span><input type="datetime-local" id="expiresInput" name="expires"><span class="muted" data-t="expireHint">Leave empty for no expiration. Expiration is checked by the app, not a secure server.</span></label><label class="shuffle-setting"><input type="checkbox" name="shuffle" checked><span data-t="shuffle">Randomize answer order</span></label><label><span data-t="success">Celebration message</span><textarea name="success" maxlength="160" required></textarea></label><label><span data-t="theme">Pick a mood</span><div class="themes" id="themes"></div></label><label><span data-t="cardAnimation">Card animation</span><select name="cardAnimation"><option value="hearts" data-t="floatingHearts">Floating hearts</option><option value="sparkles" data-t="sparkles">Twinkling sparkles</option><option value="confetti" data-t="cardConfetti">Celebration confetti</option><option value="none" data-t="noAnimation">No animation</option></select></label><label><span data-t="from">From (optional)</span><input name="from" maxlength="40" placeholder="Your name"></label><button class="btn big publish" type="submit">✦ <span data-t="publish">Create share link</span></button></form><div id="sharebox" hidden><h3 data-t="readyshare">Your link is ready!</h3><div class="shareline"><input id="shareurl" readonly aria-label="Share link"><button class="btn small" id="copy" data-t="copy">Copy</button></div><div class="sharelinks"><button class="secondary" id="openGame" data-t="open">Open game</button><button class="secondary" id="nativeShare" data-t="share">Share link</button></div><div id="inviteQR" class="qr-panel"></div><p class="muted" data-t="private">Anyone with the link can read the question. Don't include sensitive details.</p></div></div><aside class="preview"><div class="previewhead"><b data-t="preview">Live preview</b><button id="resetPreview" class="plain" data-t="reset">Reset</button></div><div id="previewGame" class="game-card"></div></aside></div></div></main>
+<main id="recipient" hidden><div class="recipient-stage"><div id="recipientGame" class="game-card"></div><button class="secondary" data-create data-t="own">Make your own question</button></div></main>
+<dialog id="savedDialog"><div class="dialoghead"><h2 data-t="saved">My questions</h2><button class="plain" id="closeSaved" aria-label="Close">✕</button></div><div id="savedList"></div></dialog>
+<footer class="wrap"><a class="brand" href="#"><span class="brandmark">♥</span> only<span>yes</span><b>.</b></a><button class="plain" id="footerSaved" data-t="saved">My questions</button><span data-t="footer">Made for smiles, never pressure. ♡</span></footer><div id="toast" role="status"></div><script>
+/* QRCode for JavaScript, © 2009 Kazuhiko Arase, MIT; qrcode-terminal packaging Apache 2.0.
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+==============================================================
+This product also include the following software:
+==============================================================
+
+ QRCode for JavaScript
+
+ Copyright (c) 2009 Kazuhiko Arase
+
+ URL: http://www.d-project.com/
+
+ Licensed under the MIT license:
+   http://www.opensource.org/licenses/mit-license.php
+
+ The word "QR Code" is registered trademark of 
+ DENSO WAVE INCORPORATED
+   http://www.denso-wave.com/qrcode/faqpatent-e.html
+
+Located in ./vendor/QRCode
+- project has been modified to work in Node and some refactoring was done for code cleanup
+
+*/
+const LocalQRCode=(()=>{const modules={'QR8bitByte':function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
 }
-const T={
-en:{other:'Монгол',lang:'en',pre:'Start from an idea',q:'Question',c:'Questions, and what each choice does',can:'Can click',cant:'Cannot click',add:'Add a choice',t:'What a blocked choice does',m:'Message at the end',n:'Your name (optional)',copy:'Copy link for receiver',copied:'Link copied. Send it to your receiver.',manual:'Copy the link above and send it.',host:'This is a preview, so links cannot open from here. Upload index.html to Vercel, then make your link on that site.',need:'Every question needs text and at least one choice that can be clicked.',again:'Try again',from:'A question from ',del:'Remove choice',
-tricks:{run:'Cannot click: runs away',shrink:'Cannot click: shrinks until it disappears',swap:'Cannot click: swaps places with the right answer'},beg:['Are you sure?','Think again','Really?','Too slow!','Not this one','Try the other one'],
-nq:'Add a question',dq:'Remove question',pre_:[['Movie plan',{m:'The tickets are booked. See you there!',qs:[
-{q:'Can you watch a movie with me?',c:[['Yes',1],['No','run']]},
-{q:'Which movie?',c:[['The Hunger Games: Sunrise on the Reaping','shrink'],['Dune: Part Three',1],['Сайн уу, амьдрал минь: Зүрх уучил','run']]},
-{q:'Which cinema?',c:[['Tengis','run'],['Urgoo','swap'],['Cinema Next Skywing',1]]},
-{q:'What day and time?',c:[['Wed, Dec 23, 15:00','run'],['Wed, Dec 23, 22:30',1],['Thu, Dec 24, 19:00','shrink'],['Fri, Dec 25, 18:30','swap']]}]}],['Date',{q:'Will you go on a date with me?',c:[['Yes',1],['No',0]],t:'run',m:'I knew it! See you soon.'}],['Dinner',{q:'What are we eating tonight?',c:[['Hotpot',1],['Pizza',1],['I am on a diet',0]],t:'shrink',m:'Great choice. Be ready at 7!'}],['Who pays?',{q:'Who is paying for lunch today?',c:[['Me, of course',1],['You',0]],t:'swap',m:'So generous. Thank you!'}],['Sorry',{q:'Do you forgive me?',c:[['Yes',1],['Of course',1],['Never',0]],t:'run',m:'Thank you. You are the best.'}]]},
-mn:{other:'English',lang:'mn',pre:'Бэлэн санаанаас эхлэх',q:'Асуулт',c:'Асуултууд, сонголт бүр яах вэ',can:'Дарж болно',cant:'Дарж болохгүй',add:'Сонголт нэмэх',t:'Хориотой сонголт яах вэ',m:'Төгсгөлийн үг',n:'Таны нэр (заавал биш)',copy:'Илгээх холбоос хуулах',copied:'Холбоос хуулагдлаа. Хүндээ илгээгээрэй.',manual:'Дээрх холбоосыг хуулж илгээгээрэй.',host:'Энэ бол урьдчилсан харагдац тул эндээс холбоос ажиллахгүй. index.html файлыг Vercel дээр байршуулаад, тэр сайтаасаа холбоосоо үүсгээрэй.',need:'Асуулт бүр бичвэртэй, дарж болох сонголт дор хаяж нэгтэй байх ёстой.',again:'Дахин үзэх',from:'Асуулт илгээсэн: ',del:'Сонголт хасах',
-tricks:{run:'Дарж болохгүй: зугтана',shrink:'Дарж болохгүй: жижгэрсээр алга болно',swap:'Дарж болохгүй: зөв хариулттай байраа солино'},beg:['Итгэлтэй байна уу?','Дахиад бод доо','Үнэхээр үү?','Удаан байна!','Энэ биш ээ','Нөгөөг нь дар'],
-nq:'Асуулт нэмэх',dq:'Асуулт хасах',pre_:[['Киноны төлөвлөгөө',{m:'Тасалбараа захиалчихсан. Кинон дээр уулзъя!',qs:[
-{q:'Надтай хамт кино үзэх үү?',c:[['Тийм',1],['Үгүй','run']]},
-{q:'Ямар кино үзэх вэ?',c:[['The Hunger Games: Sunrise on the Reaping','shrink'],['Dune: Part Three',1],['Сайн уу, амьдрал минь: Зүрх уучил','run']]},
-{q:'Аль кино театрт үзэх вэ?',c:[['Тэнгис','run'],['Өргөө','swap'],['Cinema Next Skywing',1]]},
-{q:'Хэдний өдөр, хэдэн цагт?',c:[['12-р сарын 23, Лхагва, 15:00','run'],['12-р сарын 23, Лхагва, 22:30',1],['12-р сарын 24, Пүрэв, 19:00','shrink'],['12-р сарын 25, Баасан, 18:30','swap']]}]}],['Болзоо',{q:'Надтай болзоонд явах уу?',c:[['Тийм',1],['Үгүй',0]],t:'run',m:'Мэдэж байсан юм аа! Удахгүй уулзъя.'}],['Оройн хоол',{q:'Орой юу идэх вэ?',c:[['Хот пот',1],['Пицца',1],['Би турж байгаа',0]],t:'shrink',m:'Гоё сонголт! 7 цагт бэлэн байгаарай.'}],['Хэн даах вэ?',{q:'Өнөөдрийн өдрийн хоолыг хэн даах вэ?',c:[['Мэдээж би',1],['Чи',0]],t:'swap',m:'Ямар өгөөмөр юм бэ. Баярлалаа!'}],['Уучлаарай',{q:'Намайг уучлах уу?',c:[['Тийм',1],['Мэдээж',1],['Хэзээ ч үгүй',0]],t:'run',m:'Баярлалаа. Чи хамгийн шилдэг нь.'}]]}};
-const $=i=>document.getElementById(i),stage=$('stage');
-const copyOf=o=>JSON.parse(JSON.stringify(o));
-const TR=['run','shrink','swap'];
-const clean=o=>{ // links and drafts are untrusted: keep only known fields
-  if(!o||!Array.isArray(o.qs)||!o.qs.length)return null;
-  const qs=o.qs.slice(0,10).map(x=>({q:String(x&&x.q||'').slice(0,140),c:(x&&Array.isArray(x.c)?x.c:[]).filter(y=>Array.isArray(y)&&typeof y[0]==='string').slice(0,6).map(y=>[y[0].slice(0,60),y[1]===1?1:TR.includes(y[1])?y[1]:TR.includes(o.t)?o.t:'run'])}));
-  if(qs.some(x=>!x.q.trim()||!x.c.some(y=>y[1]===1&&y[0].trim())))return null;
-  return{qs,m:String(o.m||'').slice(0,200),n:String(o.n||'').slice(0,40),l:o.l==='mn'?'mn':'en'};
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
 };
-for(const l of['en','mn'])for(const p of T[l].pre_)if(!p[1].qs)p[1]={m:p[1].m,qs:[{q:p[1].q,c:p[1].c.map(c=>[c[0],c[1]||p[1].t])}]};
-const plan=l=>({...copyOf(T[l].pre_[0][1]),n:'',l});
-const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const dec=s=>{try{return clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0)))))}catch{return null}};
-let framed=true;try{framed=self.top!==self}catch{}
-// no hash = the movie invitation, #edit = the editing page, long hash = a copied link
-const edit=location.hash==='#edit',sent=!edit&&location.hash.length>12?dec(location.hash.slice(1)):null,isPlan=!edit&&!sent;
-const got=edit?null:sent||plan('mn');
-let S=got||plan('mn'),tries=0,at=0,picks=[],shown=0;
-const L=()=>T[S.l];
-const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;if(tag==='button')e.type='button';return e};
 
-function flee(b,px,py){
-  const s=stage.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight,p=12;
-  const oks=[...$('btns').querySelectorAll('.ok'),...($('flip').hidden?[]:[$('flip')])].map(o=>{const r=o.getBoundingClientRect();return[r.left-s.left,r.top-s.top,r.right-s.left,r.bottom-s.top]});
-  let best=null,score=-1e9;
-  for(let i=0;i<40;i++){
-    const x=p+Math.random()*Math.max(0,s.width-w-2*p),y=p+Math.random()*Math.max(0,s.height-h-2*p);
-    let d=Math.min(260,Math.hypot(x+w/2-px,y+h/2-py))+Math.random()*60;
-    if(oks.some(r=>x<r[2]+8&&x+w>r[0]-8&&y<r[3]+8&&y+h>r[1]-8))d-=1000;
-    if(d>score){score=d;best=[x,y]}
-  }
-  b.style.transform=`translate(${best[0]-b.offsetLeft}px,${best[1]-b.offsetTop}px)`;
-}
-function dodge(b,x,y){
-  const now=performance.now();if(now-(b._t||0)<180)return;b._t=now;
-  tries++;stage.classList.add('nervous');
-  if(b._k==='swap'){
-    // trade places with the right answer, so it is what they press
-    const o=$('btns').querySelector('.ok');if(!o)return;
-    const was=[b.getBoundingClientRect(),o.getBoundingClientRect()],gap=document.createComment('');
-    b.replaceWith(gap);o.replaceWith(b);gap.replaceWith(o);
-    b.style.pointerEvents='none';setTimeout(()=>b.style.pointerEvents='',240);
-    if(!matchMedia('(prefers-reduced-motion:reduce)').matches)[b,o].forEach((e,i)=>{const n=e.getBoundingClientRect();
-      e.animate([{transform:`translate(${was[i].left+was[i].width/2-n.left-n.width/2}px,${was[i].top-n.top}px)`},{transform:'none'}],{duration:170,easing:'ease-out'})});
-    document.querySelectorAll('#btns .no').forEach(e=>{if(e._k==='run'&&e.style.transform)flee(e,x,y)});return;
-  }
-  if(b._k==='shrink'){
-    b._s=(b._s||1)-.22;
-    if(b._s<.3){b.style.visibility='hidden';return}
-    b.style.transform=`scale(${b._s})`;
-  }else{b.textContent=L().beg[(tries-1)%L().beg.length];flee(b,x,y)}
-  document.querySelectorAll('#btns .ok').forEach(o=>o.style.transform=`scale(${tries>4?Math.min(1.12,1+(tries-4)*.03):1})`);
-}
-function play(i=0){
-  at=Math.min(i,S.qs.length-1);if(!at)picks=[];
-  const Q=S.qs[at],cs=Q.c.map((c,k)=>[...c,k]).filter(c=>c[0].trim());
-  tries=0;shown=performance.now();stage.className=cs.length>2?'many':'';document.querySelectorAll('.bit').forEach(b=>b.remove());
-  $('step').textContent=S.qs.length>1?`${at+1} / ${S.qs.length}`:'';
-  $('from').textContent=S.n.trim()?L().from+S.n.trim():'';$('from').hidden=!S.n.trim()||at>0;
-  $('q').textContent=Q.q;$('msg').textContent='';$('sum').hidden=$('end').hidden=true;$('btns').hidden=false;
-  $('btns').replaceChildren(...cs.map(([t,ok,k])=>{
-    const good=ok===1,b=el('button',good?'ok':'no',t);b._ok=good;b._k=ok;b._i=k;
-    if(!good)b.tabIndex=-1;
-    const away=e=>{if(!b._ok){e.preventDefault();const s=stage.getBoundingClientRect();if(b._k==='swap'&&e.pointerType!=='mouse')shown=performance.now();dodge(b,e.clientX-s.left,e.clientY-s.top)}};
-    b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')away(e)});
-    b.addEventListener('pointerdown',away);
-    b.addEventListener('click',e=>{if(!b._ok)return away(e);const n=performance.now();if(n<(b._until||0)||n-shown<350)return; // ignore a double tap carried over
-      if(b._hit)return;b._hit=true;b.classList.add('hit');picks[at]=b._i; // show red briefly, then go on
-      setTimeout(()=>{if(!b.isConnected)return;if(at<S.qs.length-1){play(at+1);$('q').focus({preventScroll:true})}else done()},380)});
-    return b}));
-}
-stage.addEventListener('pointermove',e=>{ // run before the mouse arrives
-  if(e.pointerType!=='mouse')return;
-  const s=stage.getBoundingClientRect();
-  document.querySelectorAll('#btns .no').forEach(b=>{if(b._k!=='run')return;const r=b.getBoundingClientRect();
-    if(e.clientX>r.left-26&&e.clientX<r.right+26&&e.clientY>r.top-26&&e.clientY<r.bottom+26)dodge(b,e.clientX-s.left,e.clientY-s.top)});
-});
-function done(quiet){
-  stage.className='happy';$('btns').hidden=$('from').hidden=true;$('step').textContent='';
-  const A=S.qs.map((x,i)=>[x.q,(x.c[picks[i]]||x.c.find(c=>c[1]===1&&c[0].trim())||[''])[0]]);
-  const one=A.length<2;$('q').textContent=one?A[0][1]:S.m;$('msg').textContent=one?S.m:'';
-  $('sum').hidden=one;$('sum').replaceChildren(...A.map(([q,a])=>{const li=el('li','','');li.append(el('span','',q),el('b','',a));return li}));
-  const ag=el('button','plain',L().again);
-  ag.onclick=()=>play();$('end').replaceChildren(ag);$('end').hidden=false;
-  if(quiet!==true&&!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<36;i++){
-    const b=el('i','bit','');b.style.cssText=`left:${Math.random()*100}%;background:${['#d92353','#ffd23f','#fff','#3b0a1a'][i%4]};animation-delay:${Math.random()*.9}s`;
-    b.onanimationend=()=>b.remove();stage.append(b)}
+module.exports = QR8bitByte;
+
+},'QRBitBuffer':function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
 }
 
-function save(i=0){try{localStorage.setItem('onlyyes2',JSON.stringify(S))}catch{}$('url').hidden=true;$('note').textContent=framed?L().host:'';play(i)}
-function boxes(){
-  const t=L();
-  $('qs').replaceChildren(...S.qs.map((Q,j)=>{
-    const box=el('div','box',''),iq=document.createElement('input');iq.type='text';iq.maxLength=140;iq.id='q'+j;iq.value=Q.q;iq.placeholder=t.q;iq.setAttribute('aria-label',t.q+' '+(j+1));
-    iq.oninput=()=>{Q.q=iq.value;save(j)};box.append(iq);
-    Q.c.forEach((c,i)=>{
-      const r=el('div','row',''),n=document.createElement('input');n.type='text';n.maxLength=60;n.value=c[0];n.id=`q${j}c${i}`;n.setAttribute('aria-label',`${t.q} ${j+1}, ${i+1}`);
-      n.oninput=()=>{c[0]=n.value;save(j)};
-      const k=el('select',c[1]===1?'can':'cant','');k.id=`k${j}c${i}`;k.setAttribute('aria-label',t.t);
-      k.append(...[[1,t.can],...Object.entries(t.tricks)].map(([v,x])=>{const o=el('option','',x);o.value=v;return o}));k.value=c[1];
-      k.onchange=()=>{c[1]=k.value==='1'?1:k.value;k.className=c[1]===1?'can':'cant';save(j)};
-      const d=el('button','del','×');d.setAttribute('aria-label',t.del);d.onclick=()=>{if(Q.c.length>1){Q.c.splice(i,1);boxes();save(j)}};
-      r.append(n,d,k);box.append(r)});
-    const foot=el('div','foot','');
-    if(Q.c.length<6){const a=el('button','soft',t.add);a.onclick=()=>{Q.c.push(['','run']);boxes();$(`q${j}c${Q.c.length-1}`).focus()};foot.append(a)}
-    if(S.qs.length>1){const a=el('button','plain',t.dq);a.onclick=()=>{S.qs.splice(j,1);boxes();save()};foot.append(a)}
-    box.append(foot);return box}));
-  $('addq').hidden=S.qs.length>9;
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},'QRErrorCorrectLevel':function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},'QRMaskPattern':function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},'QRMath':function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
 }
-function form(){
-  const t=L();document.documentElement.lang=S.l;$('lang').textContent=t.other;
-  for(const[i,k]of Object.entries({lPre:'pre',lC:'c',addq:'nq',lM:'m',lN:'n',copy:'copy'}))$(i).textContent=t[k];
-  $('pre').replaceChildren(...t.pre_.map(([name,o])=>{const b=el('button','soft',name);b.onclick=()=>{S={...copyOf(o),n:S.n,l:S.l};form();save()};return b}));
-  $('im').value=S.m;$('in').value=S.n;boxes();
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
 }
-if(got){document.body.classList.add('receive');document.documentElement.lang=S.l;play();
-  if(isPlan){const f=$('flip');f.hidden=false;f.textContent=L().other;f.onclick=()=>{const end=!$('end').hidden;S=plan(S.l==='mn'?'en':'mn');document.documentElement.lang=S.l;f.textContent=L().other;end?done(true):play(at)}}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
 }
-else{
-  let d=null;try{d=clean(JSON.parse(localStorage.getItem('onlyyes2')))}catch{}
-  if(d)S=d;
-  $('im').oninput=e=>{S.m=e.target.value;save()};
-  $('in').oninput=e=>{S.n=e.target.value;save()};
-  $('addq').onclick=()=>{S.qs.push({q:'',c:[['',1],['','run']]});boxes();$('q'+(S.qs.length-1)).focus()};
-  $('lang').onclick=()=>{ // translate an untouched idea, keep the person's own words
-    const words=o=>JSON.stringify([o.m,o.qs.map(x=>[x.q,x.c.map(c=>c[0])])]),was=L().pre_.findIndex(p=>words(p[1])===words(S)),old=S;
-    S.l=S.l==='en'?'mn':'en';
-    if(was>=0){S={...copyOf(L().pre_[was][1]),n:old.n,l:old.l};S.qs.forEach((x,a)=>x.c.forEach((c,b)=>c[1]=old.qs[a].c[b][1]))}
-    form();save()};
-  $('f').onsubmit=e=>e.preventDefault();
-  $('copy').onclick=async()=>{
-    const o=clean({...S,qs:S.qs.map(x=>({q:x.q,c:x.c.filter(c=>c[0].trim())}))});
-    if(!o){$('note').textContent=L().need;return}
-    if(framed){$('note').textContent=L().host;return}
-    const u=location.href.split('#')[0]+'#'+enc(o);$('url').value=u;$('url').hidden=false;
-    try{await navigator.clipboard.writeText(u);$('note').textContent=L().copied}catch{$('url').select();$('note').textContent=L().manual}
-  };
-  form();save();
+
+module.exports = QRMath;
+
+},'QRMode':function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},'QRPolynomial':function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
 }
-addEventListener('hashchange',()=>location.reload());
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},'QRRSBlock':function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
 }
-</script>
-</body>
-</html>
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},'QRUtil':function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},'index':function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}};const cache={};function require(n){n=n.replace(/^\.\//,'');if(!cache[n]){let m={exports:{}};cache[n]=m;modules[n](m,m.exports,require)}return cache[n].exports}return require('index')})();
+
+</script><script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const en={templates:'Templates',how:'How it works',saved:'My questions',create:'Create a question',eyebrow:'A LITTLE MISCHIEF. A LOT OF LOVE.',hero:'Some questions<br>have only one<br><em>right answer.</em>',intro:'Make a cute, playful little question for someone special. The “no” button has a mind of its own.',start:'Make my question',browse:'Explore templates',free:'Free to play',signup:'No sign-up needed',try:'Go on, try tapping “No”. 😉',ready:'READY TO SEND',choose:'Pick your kind of cute.',easy:'MADE WITH LOVE',howtitle:'From idea to smile.',step1:'Make it yours',step1d:'Pick a template or write your own question.',step2:'Send a little surprise',step2d:'Share your unique link with your favorite person.',step3:'Let them play',step3d:'Let the silly buttons turn a question into a smile.',back:'Back to home',make:'Make a little magic.',makeinfo:'Customize your question, try it out, and send the link.',question:'Your question',yes:'Preferred answer',no:'Playful answer',recipient:'To (optional)',success:'Celebration message',behavior:'What should the playful button do?',run:'Run away',shrink:'Shrink',grow:'Make Yes grow',change:'Change its words',theme:'Pick a mood',from:'From (optional)',publish:'Create share link',readyshare:'Your link is ready!',copy:'Copy',open:'Open game',share:'Share link',private:"Anyone with the link can read the question. Don't include sensitive details.",preview:'Live preview',reset:'Reset',own:'Make your own question',footer:'Made for smiles, never pressure. ♡',all:'All',dating:'Dating',couples:'Couples',friends:'Friends',fun:'Just for fun',use:'Use template',exit:'Decline / skip game',again:'Play again',skip:'No worries! ♡',skipmsg:'Thanks for playing.',hint:'Choose wisely…',oops:'Oops! That button is shy.',fromword:'From',toword:'For',copied:'Link copied!',empty:'No questions yet. Create one to get started.',edit:'Edit',remove:'Delete',invalid:'This question link is invalid.'};
+const mn={templates:'Загварууд',how:'Хэрхэн ажиллах вэ?',saved:'Миний асуултууд',create:'Асуулт үүсгэх',eyebrow:'ЖААХАН ТОГЛООМ. ИХ ХАЙР.',hero:'Зарим асуултад<br>ганцхан<br><em>зөв хариулт бий.</em>',intro:'Хайртай хүндээ хөгжилтэй, өхөөрдөм асуулт илгээ. “Үгүй” товч өөрийн гэсэн зантай.',start:'Асуултаа үүсгэх',browse:'Загвар үзэх',free:'Үнэгүй тоглоно',signup:'Бүртгэл шаардлагагүй',try:'“Үгүй” товчийг дараад үзээрэй. 😉',ready:'ИЛГЭЭХЭД БЭЛЭН',choose:'Дуртай загвараа сонго.',easy:'ХАЙРААР БҮТЭЭВ',howtitle:'Санаанаас инээмсэглэл.',step1:'Өөрийн болго',step1d:'Загвар сонго эсвэл асуултаа бич.',step2:'Гэнэтийн бэлэг илгээ',step2d:'Өөрийн холбоосыг хайртай хүндээ илгээ.',step3:'Тоглуулах',step3d:'Хөгжилтэй товч инээмсэглэл бэлэглэнэ.',back:'Нүүр рүү буцах',make:'Бяцхан ид шид бүтээ.',makeinfo:'Асуултаа өөрчилж, туршаад холбоосоо илгээ.',question:'Таны асуулт',yes:'Зөв хариулт',no:'Тоглоомын хариулт',recipient:'Хэнд (заавал биш)',success:'Баярын мессеж',behavior:'Тоглоомын товч яах вэ?',run:'Зугтах',shrink:'Жижгэрэх',grow:'Тийм товч томрох',change:'Үг өөрчлөх',theme:'Өнгө сонгох',from:'Хэнээс (заавал биш)',publish:'Холбоос үүсгэх',readyshare:'Холбоос бэлэн боллоо!',copy:'Хуулах',open:'Тоглоом нээх',share:'Хуваалцах',private:'Холбоостой хүн асуултыг уншина. Хувийн мэдээлэл бүү оруул.',preview:'Шууд урьдчилан харах',reset:'Дахин эхлүүлэх',own:'Өөрийн асуулт үүсгэх',footer:'Инээмсэглэлийн төлөө. ♡',all:'Бүгд',dating:'Болзоо',couples:'Хосууд',friends:'Найзууд',fun:'Хөгжилтэй',use:'Загвар ашиглах',exit:'Татгалзах / алгасах',again:'Дахин тоглох',skip:'Зүгээр дээ! ♡',skipmsg:'Тоглосонд баярлалаа.',hint:'Сайн бодоорой…',oops:'Өө! Товч иччихлээ.',fromword:'Хэнээс',toword:'Хэнд',copied:'Холбоос хуулагдлаа!',empty:'Асуулт алга. Шинээр үүсгээрэй.',edit:'Засах',remove:'Устгах',invalid:'Асуултын холбоос буруу байна.'};
+Object.assign(en,{invitationMode:'Invitation mode',singleMode:'Single question',multiMode:'Multiple questions',followups:'Follow-up questions',followinfo:'Let them choose the details of your plan.',moviePreset:'Movie date preset',addStep:'+ Add a question',stepQuestion:'Question',answerType:'Answer type',choice:'Multiple choices',playful:'Playful — first option wins',text:'Text answer',date:'Date picker',time:'Time picker',options:'Answer options (one per line)',next:'Next',previous:'Back',complete:'Your plan',copyPlan:'Copy plan',planCopied:'Plan copied!',questionNumber:'Question',of:'of',typeAnswer:'Type your answer',requiredSteps:'Add at least one complete follow-up question.',invalidOptions:'Add at least two different options.',sendPlan:'Copy or share this plan with the person who invited you.',sharePlan:'Share plan',optionalPlan:'This is a playful plan, not a commitment.',removeStep:'Remove question',moveUp:'Move up',moveDown:'Move down'});
+Object.assign(mn,{invitationMode:'Урилгын төрөл',singleMode:'Нэг асуулт',multiMode:'Олон асуулт',followups:'Дараагийн асуултууд',followinfo:'Төлөвлөгөөний дэлгэрэнгүйг сонгуулна.',moviePreset:'Киноны болзоо',addStep:'+ Асуулт нэмэх',stepQuestion:'Асуулт',answerType:'Хариултын төрөл',choice:'Сонголттой',playful:'Тоглоомын — эхний сонголт зөв',text:'Бичих',date:'Огноо',time:'Цаг',options:'Хариултын сонголт (мөр бүрт нэг)',next:'Дараах',previous:'Буцах',complete:'Таны төлөвлөгөө',copyPlan:'Хуулах',planCopied:'Төлөвлөгөө хуулагдлаа!',questionNumber:'Асуулт',of:'/',typeAnswer:'Хариултаа бичнэ үү',requiredSteps:'Дор хаяж нэг асуулт нэмнэ үү.',invalidOptions:'Хоёр өөр сонголт нэмнэ үү.',sendPlan:'Урьсан хүндээ төлөвлөгөөг илгээгээрэй.',sharePlan:'Хуваалцах',optionalPlan:'Энэ бол зөвхөн хөгжилтэй төлөвлөгөө.',removeStep:'Устгах',moveUp:'Дээш',moveDown:'Доош'});
+const templates=[
+ ['dating','💌','rose','#f9d9e4','Will you go on a date with me?','Надтай болзоонд явах уу?','Yes! 💗','Тийм! 💗','Yay! It’s a date!','Болзоотой боллоо!'],
+ ['dating','🍿','peach','#f9e2cd','Would you watch a movie with me?','Надтай кино үзэх үү?','Yes! 💗','Тийм! 💗','Movie date! 🍿','Киноны болзоо!','movie'],
+ ['dating','☕','peach','#f9e2cd','Coffee with me?','Надтай кофе уух уу?','Let’s go!','Явъя!','Coffee for two!','Хоёулаа кофе ууцгаая!'],
+ ['couples','🧸','lavender','#e9ddfa','Can I have a hug?','Намайг тэврэх үү?','Of course!','Тэгэлгүй яах вэ!','A big virtual hug!','Том тэврэлт!'],
+ ['friends','🍕','mint','#d8eee5','Should we order pizza?','Пицца захиалах уу?','Absolutely!','Мэдээж!','Pizza party!','Пиццаны үдэшлэг!'],
+ ['couples','🌷','rose','#f9d9e4','Do you miss me?','Намайг санаж байна уу?','So much!','Маш их!','I miss you too!','Би ч бас санаж байна!'],
+ ['friends','🌮','peach','#f9e2cd','Will you buy me lunch?','Намайг хоолоор дайлах уу?','Deal!','Тэгье!','Best friend ever!','Хамгийн сайн найз!'],
+ ['fun','😎','lavender','#e9ddfa','Am I a genius?','Би суут ухаантан мөн үү?','Obviously!','Мэдээж!','I knew it!','Мэдсэн юм аа!'],
+ ['fun','🏖️','mint','#d8eee5','Do we deserve a holiday?','Бид амрах эрхтэй биз дээ?','Yes please!','Тийм ээ!','Holiday mode!','Амралтын горим!']
+];
+const colors={rose:'#f9d9e4',lavender:'#e9ddfa',peach:'#f9e2cd',mint:'#d8eee5'};
+Object.assign(en,{rule:'Answer rule',rightRule:'Only one right answer',freeRule:'Free choice',rightHelp:'Choose which answer wins. Other options playfully dodge the click.',freeHelp:'The recipient can choose any option.',preferred:'Preferred',makePreferred:'Make preferred',addOption:'+ Add answer',removeOption:'Remove answer',option:'Answer',validQuestions:'Complete every question. Add two distinct options where required.',questionOne:'Question 1',wrongBehavior:'Wrong answer animation',growPreferred:'Grow preferred answer',freeText:'Free text',dateAnswer:'Choose a date',timeAnswer:'Choose a time'});
+Object.assign(mn,{rule:'Хариултын дүрэм',rightRule:'Ганц зөв хариулт',freeRule:'Чөлөөт сонголт',rightHelp:'Зөв хариултыг сонгоорой. Бусад нь тоглоомоор зугтана.',freeHelp:'Хүлээн авагч дурын сонголтыг сонгоно.',preferred:'Зөв',makePreferred:'Зөв болгох',addOption:'+ Хариулт нэмэх',removeOption:'Хариулт устгах',option:'Хариулт',validQuestions:'Бүх асуултаа бөглөнө үү. Шаардлагатай бол хоёр өөр сонголт нэмнэ үү.',questionOne:'Асуулт 1',wrongBehavior:'Буруу хариултын хөдөлгөөн',growPreferred:'Зөв хариулт томрох',freeText:'Чөлөөтэй бичих',dateAnswer:'Огноо сонгох',timeAnswer:'Цаг сонгох'});
+Object.assign(en,{welcome:'Opening message (optional)',photo:'Invitation photo (optional)',photoHint:'A tiny compressed photo is embedded in the link. Anyone with the link can see it.',removePhoto:'Remove photo',expires:'Link expiration (optional, local time)',expireHint:'Leave empty for no expiration. Expiration is checked by the app, not a secure server.',shuffle:'Randomize answer order',qrTitle:'Scan or share your QR code',downloadQR:'Download QR code',shareQR:'Share QR image',tooLongQR:'This invitation is too large for a readable QR code. Remove the photo or shorten the questions, or share the link instead.',expired:'This invitation has expired.',invalidExpiry:'Choose an expiration in the future.',photoError:'Could not load the image. Try a JPEG, PNG or WebP.',photoLoading:'Preparing your photo…',responseTitle:'Completed invitation',responseHint:'Send this card link or QR code back to the inviter. Your answers are not sent automatically.',copyResponse:'Copy response link',shareResponse:'Share response link',viewResponse:'View response card',cardLink:'Response card link',responseCopied:'Response link copied!',responseError:'This response card is invalid.',spin:'Spin around',shake:'Shake',bounce:'Bounce',fade:'Disappear briefly',flip:'Flip over',qrError:'Could not create a QR code. Share the link instead.',newInvitation:'Create an invitation',qrPrivacy:'A QR code contains the same information as the link.',processing:'Creating link…'});
+Object.assign(mn,{welcome:'Эхлэх мессеж (заавал биш)',photo:'Урилгын зураг (заавал биш)',photoHint:'Жижигрүүлсэн зураг холбоос дотор хадгалагдана. Холбоостой хүн бүр харж болно.',removePhoto:'Зураг устгах',expires:'Холбоосын хугацаа (орон нутгийн цагаар)',expireHint:'Хоосон бол хугацаагүй. Апп хугацааг шалгана, серверийн хамгаалалт биш.',shuffle:'Хариултыг санамсаргүй эрэмбэлэх',qrTitle:'QR кодыг уншуулах эсвэл илгээх',downloadQR:'QR татах',shareQR:'QR зураг хуваалцах',tooLongQR:'Урилга QR кодод багтахгүй байна. Зургийг хасах, асуултаа богиносгох эсвэл холбоос илгээнэ үү.',expired:'Урилгын хугацаа дууссан.',invalidExpiry:'Ирээдүйн хугацаа сонгоно уу.',photoError:'Зураг уншиж чадсангүй. JPEG, PNG эсвэл WebP сонгоно уу.',photoLoading:'Зургийг бэлтгэж байна…',responseTitle:'Бөглөсөн урилга',responseHint:'Хариултын холбоос эсвэл QR кодыг урьсан хүнд илгээнэ үү. Хариулт автоматаар илгээгдэхгүй.',copyResponse:'Хариултын холбоос хуулах',shareResponse:'Хариултын холбоос илгээх',viewResponse:'Хариултын карт үзэх',cardLink:'Хариултын холбоос',responseCopied:'Хариултын холбоос хуулагдлаа!',responseError:'Хариултын карт буруу байна.',spin:'Эргэх',shake:'Чичрэх',bounce:'Үсрэх',fade:'Түр алга болох',flip:'Хөмрөх',qrError:'QR код үүсгэж чадсангүй. Холбоос илгээнэ үү.',newInvitation:'Урилга үүсгэх',qrPrivacy:'QR код нь холбоосын мэдээллийг агуулна.',processing:'Холбоос үүсгэж байна…'});
+Object.assign(en,{pictureAnswers:'Picture answers',pictureHelp:'Upload an image for each choice. Labels remain visible so every option is clear.',addPicture:'Add picture',changePicture:'Change picture',removePicture:'Remove picture',pictureRequired:'Add a picture to every option for picture-based questions.',picturePlaceholder:'Add an image',downloadCard:'Download card (PNG)',downloading:'Preparing card…',downloadError:'Could not create the PNG. Please try again.',cardAnimation:'Card animation',floatingHearts:'Floating hearts',sparkles:'Twinkling sparkles',cardConfetti:'Celebration confetti',noAnimation:'No animation'});
+Object.assign(mn,{pictureAnswers:'Зурагтай хариулт',pictureHelp:'Сонголт бүрт зураг нэмээрэй. Хариултын тайлбар хамт харагдана.',addPicture:'Зураг нэмэх',changePicture:'Зураг солих',removePicture:'Зураг устгах',pictureRequired:'Зурагтай асуултын сонголт бүрт зураг нэмнэ үү.',picturePlaceholder:'Зураг нэмэх',downloadCard:'Карт татах (PNG)',downloading:'Карт бэлтгэж байна…',downloadError:'PNG үүсгэж чадсангүй. Дахин оролдоно уу.',cardAnimation:'Картын хөдөлгөөн',floatingHearts:'Хөвөх зүрхнүүд',sparkles:'Гялалзах одод',cardConfetti:'Баярын цацал',noAnimation:'Хөдөлгөөнгүй'});
+const cardAnimations=['hearts','sparkles','confetti','none'];
+function animationValue(value){return cardAnimations.includes(value)?value:'hearts'}
+let firstQuestion=null, currentPhoto='', photoBusy=false;
+let lang='en', filter='all', currentTheme='rose', currentEmoji='💌', editingId=null, lastLink='', route='home', mode='single', followSteps=[];
+try{lang=localStorage.getItem('onlyyes-lang')==='mn'?'mn':'en'}catch{}
+const t=k=>(lang==='mn'?mn:en)[k]||k;
+function movieSteps(){let isMN=lang==='mn';return [{q:isMN?'Ямар төрлийн кино үзэх вэ?':'Which kind of movie?',type:'choice',options:isMN?['Инээдмийн','Романтик','Адал явдалт','Хамтдаа сонгоё']:['Comedy','Romance','Action','Choose together']},{q:isMN?'Хаана үзэх вэ?':'Where shall we watch?',type:'choice',options:isMN?['Кино театр','Гэртээ','Хамтдаа сонгоё']:['Cinema','At home','Choose together']},{q:isMN?'Хэзээ үзэх вэ?':'What date?',type:'date',options:[]},{q:isMN?'Хэдэн цагт?':'What time?',type:'time',options:[]}]}
+function activitySteps(a){let m=lang==='mn';const step=(q,mq,type='choice',options=[],mnOptions=[])=>({q:m?mq:q,type,options:m?mnOptions:options,preferredIndex:0,behavior:'run'});const place=step('Where shall we meet?','Хаана уулзах вэ?','choice',['Cafe','Park','City centre','Choose together'],['Кафе','Цэцэрлэгт хүрээлэн','Хотын төв','Хамтдаа сонгоё']);const date=step('Which date works for you?','Аль өдөр тохиромжтой вэ?','date');const time=step('What time?','Хэдэн цагт?','time');
+switch(a[1]){
+case '🍿':return movieSteps();
+case '💌':return [step('What kind of date?','Ямар болзоо хийх вэ?','choice',['Dinner','Coffee','A walk'],['Оройн хоол','Кофе','Алхах']),place,date,time];
+case '☕':return [step('Which coffee shop?','Аль кофе шоп вэ?','choice',['Your favorite cafe','My favorite cafe','Try a new cafe'],['Чиний дуртай кафе','Миний дуртай кафе','Шинэ кафе турших']),date,time];
+case '🧸':return [place,date,time];
+case '🍕':return [step('Which pizza?','Ямар пицца авах вэ?','choice',['Pepperoni','Margherita','Choose together'],['Пепперони','Маргарита','Хамтдаа сонгоё']),step('Where shall we eat?','Хаана идэх вэ?','choice',['At home','Restaurant','Choose together'],['Гэртээ','Ресторан','Хамтдаа сонгоё']),date,time];
+case '🌷':return [step('How shall we catch up?','Хэрхэн уулзах вэ?','choice',['Meet in person','Video call','Phone call'],['Биеэр уулзах','Видео дуудлага','Утсаар ярих']),date,time];
+case '🌮':return [step('Where shall we have lunch?','Хаана өдрийн хоол идэх вэ?','choice',['Your favorite restaurant','My favorite restaurant','Try somewhere new'],['Чиний дуртай ресторан','Миний дуртай ресторан','Шинэ газар турших']),date,time];
+case '🏖️':return [step('Where should we go?','Хаашаа аялах вэ?','choice',['Mountains','Countryside','City break','Choose together'],['Ууланд','Хөдөө','Хотоор аялах','Хамтдаа сонгоё']),step('When shall we leave?','Хэзээ явах вэ?','date'),step('How many days?','Хэд хоног амрах вэ?','choice',['Weekend','3 days','One week'],['Амралтын өдрүүд','3 хоног','7 хоног'])];
+case '😎':return [];
+default:return []}}
+function templateData(a=templates[0]){return {q:a[lang==='mn'?5:4],yes:a[lang==='mn'?7:6],no:lang==='mn'?'Үгүй':'No',success:a[lang==='mn'?9:8],to:'',from:'',behavior:'run',theme:a[2],emoji:a[1],lang,steps:activitySteps(a)}}
+const behaviors=['run','shrink','grow','text','spin','shake','bounce','fade','flip'];
+function normalizeQuestion(s,language='en'){if(!s||typeof s.q!=='string'||!s.q.trim())throw Error('question');let legacyText=s.type==='text';let type=['playful','choice','date','time'].includes(s.type)?s.type:'choice';let options=Array.isArray(s.options)?s.options.slice(0,10).map(x=>typeof x==='string'?x.trim().slice(0,80):''):[];if(legacyText)options=language==='mn'?['Хамтдаа шийдье','Дараа шийдье']:['Decide together','Decide later'];if(['playful','choice'].includes(type)&&(options.length<2||options.some(x=>!x)||new Set(options).size!==options.length))throw Error('options');let preferredIndex=Number.isInteger(s.preferredIndex)&&s.preferredIndex>=0&&s.preferredIndex<options.length?s.preferredIndex:0;let pictureMode=['playful','choice'].includes(type)&&s.pictureMode===true;let optionPhotos=pictureMode?options.map((_,i)=>safePhoto(s.optionPhotos?.[i])):[];return {q:s.q.trim().slice(0,140),type,options:['playful','choice'].includes(type)?options:[],pictureMode,optionPhotos,preferredIndex,behavior:behaviors.includes(s.behavior)?s.behavior:'run'}}
+function safePhoto(v){return typeof v==='string'&&v.length<=18000&&/^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(v)?v:''}
+function shuffledOptions(q,shuffle,rng=Math.random){let arr=q.options.map((text,index)=>({text,index}));if(shuffle)for(let k=arr.length-1;k>0;k--){let n=Math.floor(rng()*(k+1));[arr[k],arr[n]]=[arr[n],arr[k]]}return arr}
+function expired(d,now=Date.now()){return d.expires!==null&&d.expires<=now}
+function addPhoto(root,photo){if(!photo)return;let img=el('img','invitation-photo');img.src=photo;img.alt='Invitation photo';root.append(img)}
+function normalize(d){if(!d)throw Error('invalid');let raw=Array.isArray(d.questions)?d.questions:[{q:d.q,type:'playful',options:[d.yes,d.no],preferredIndex:0,behavior:d.behavior},...(Array.isArray(d.steps)?d.steps:[])];if(!raw.length||raw.length>13)throw Error('question count');let questions=raw.map(s=>normalizeQuestion(s,d.lang));const str=(k,n,def='')=>typeof d[k]==='string'?d[k].slice(0,n):def;return {q:questions[0].q,questions,cardAnimation:animationValue(d.cardAnimation),welcome:str('welcome',240),photo:safePhoto(d.photo),expires:Number.isFinite(d.expires)&&d.expires>0?d.expires:null,shuffle:d.shuffle!==false,success:str('success',160,'Yay!'),to:str('to',40),from:str('from',40),theme:Object.hasOwn(colors,d.theme)?d.theme:'rose',emoji:templates.some(a=>a[1]===d.emoji)?d.emoji:'💌',lang:d.lang==='mn'?'mn':'en'}}
+function el(tag,cls,txt){let x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x}
+function cardMotion(root,kind){let animation=animationValue(kind);if(animation==='none'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let layer=el('div','motion-decor motion-'+animation);layer.setAttribute('aria-hidden','true');let glyphs=animation==='hearts'?['♡','♥']:animation==='sparkles'?['✦','✧','⋆']:['●','▪','✦'];for(let i=0;i<9;i++){let particle=el('span','motion-particle',glyphs[i%glyphs.length]);particle.style.left=(6+(i*37)%87)+'%';particle.style.top=(7+(i*29)%86)+'%';particle.style.setProperty('--particle-delay',(-i*.71)+'s');particle.style.setProperty('--particle-duration',(3.8+(i%4)*.8)+'s');particle.style.setProperty('--particle-size',(15+i%4*5)+'px');layer.append(particle)}root.prepend(layer)}
+function answerContent(b,q,i,label){b.replaceChildren();if(q.pictureMode){let img=q.optionPhotos?.[i];if(img){let image=el('img','answer-photo');image.src=img;image.alt='';image.draggable=false;b.append(image)}else b.append(el('span','missing-answer-photo','♡'))}b.append(el('span','answer-label',label))}
+function game(root,raw){const d=normalize(raw),g=d.lang==='mn'?mn:en;root.dataset.theme=d.theme;let index=0,answers=[],orders=d.questions.map(q=>shuffledOptions(q,d.shuffle));
+ function restart(){index=0;answers=[];orders=d.questions.map(q=>shuffledOptions(q,d.shuffle));render()}
+ function decline(){root.replaceChildren(el('div','celebrate','♡'),el('h3','',g.skip),el('p','gamehint',g.skipmsg));const b=el('button','gameyes',g.again);b.onclick=restart;root.append(b)}
+ function next(answer){const value=String(answer).trim();if(!value)return;answers[index]=value;answers=answers.slice(0,index+1);index++;render()}
+ function render(){root.replaceChildren();if(expired(d)){root.append(el('div','celebrate','⌛'),el('h3','',g.expired));return}if(index===d.questions.length){finish();return}cardMotion(root,d.cardAnimation);let q=d.questions[index];if(d.questions.length>1)progress(root,index,d.questions.length,g);if(index===0){if(d.to)root.append(el('div','to',g.toword+' '+d.to));if(d.photo)addPhoto(root,d.photo);if(d.welcome)root.append(el('p','welcome-message',d.welcome))}if(!(index===0&&d.photo))root.append(el('div','mascot',q.type==='date'?'📅':q.type==='time'?'🕰️':d.emoji));root.append(el('h3','follow-title',q.q));const hint=el('div','gamehint',q.type==='playful'?g.hint:'');root.append(hint);
+ const area=el('div','follow-answer');root.append(area);
+ if(['playful','choice'].includes(q.type)){let winner=null;let options=orders[index];let buttons=options.map(({text:option,index:i})=>{let b=el('button','follow-choice'+(q.pictureMode?' picture-choice':''));answerContent(b,q,i,option);b.type='button';if(q.type==='playful'&&i===q.preferredIndex){winner=b;}area.append(b);return b});buttons.forEach((b,pos)=>{let i=options[pos].index;if(q.type==='choice'||i===q.preferredIndex){b.onclick=()=>next(q.options[i]);return}let attempts=0,last=0;function evade(e){interrupt(e);if(Date.now()-last<180)return;last=Date.now();attempts++;hint.textContent=g.oops;if(matchMedia('(prefers-reduced-motion: reduce)').matches||q.behavior==='text'){answerContent(b,q,i,attempts%2?g.oops:q.options[i]);return}if(q.behavior==='run'){b.style.transform='translateX('+(attempts%2?24:-24)+'px) scale(.84)'}else if(q.behavior==='shrink'){b.style.transform='scale('+Math.max(.22,1-attempts*.16)+')'}else if(q.behavior==='grow'){if(winner)winner.style.transform='scale('+Math.min(1.13,1+attempts*.035)+')';b.style.transform='scale('+Math.max(.6,1-attempts*.08)+')'}else{let anim='fun-'+q.behavior;b.classList.remove(anim);void b.offsetWidth;b.classList.add(anim);b.addEventListener('animationend',()=>b.classList.remove(anim),{once:true})}}b.onclick=evade;if(q.behavior==='run')b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')evade(e)})})}
+ else{let f=el('form','follow-answer'),input=el('input');input.type=q.type;input.required=true;input.maxLength=160;input.placeholder=g.typeAnswer;input.setAttribute('aria-label',q.q);input.value=answers[index]||'';let b=el('button','gameyes',g.next);b.type='submit';f.append(input,b);f.onsubmit=e=>{e.preventDefault();next(input.value)};area.append(f)}
+ let nav=el('div','game-nav');if(index>0){let b=el('button','exit',g.previous);b.onclick=()=>{index--;render()};nav.append(b)}let skip=el('button','exit',g.exit);skip.onclick=decline;nav.append(skip);root.append(nav);if(d.from)root.append(el('div','from',g.fromword+' '+d.from))}
+ function finish(){let response=normalizeResponse({title:d.success,from:d.from,to:d.to,photo:d.photo,theme:d.theme,cardAnimation:d.cardAnimation,lang:d.lang,rows:d.questions.map((q,i)=>({q:q.q,a:answers[i],photo:q.pictureMode?q.optionPhotos[q.options.indexOf(answers[i])]||'':''}))});renderResponse(root,response,true);let nav=el('div','game-nav'),prev=el('button','exit',g.previous),again=el('button','exit',g.again);prev.onclick=()=>{index--;render()};again.onclick=restart;nav.append(prev,again);root.append(nav);if(d.cardAnimation!=='none'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<24;i++){let c=el('i','confetti');c.style.left=Math.random()*100+'%';c.style.background=['#e64e77','#f1bb69','#a488d1','#69b7a1'][i%4];c.style.animationDelay=Math.random()*.6+'s';root.append(c);setTimeout(()=>c.remove(),2800)}}}
+ render()
+}
+function interrupt(e){if(e&&e.cancelable)e.preventDefault()}
+function progress(root,index,total,g){let label=el('div','game-progress',g.questionNumber+' '+(index+1)+' '+g.of+' '+total),track=el('div','progress-track'),bar=el('i');bar.style.width=((index+1)/total*100)+'%';track.append(bar);root.prepend(label,track)}
+const form=$('#questionform');
+function emptyStep(){return {q:'',type:'choice',options:['',''],pictureMode:false,optionPhotos:[],preferredIndex:0,behavior:'run'}}
+function setMode(m){mode=m;if(m==='multi'&&!followSteps.length)followSteps=[emptyStep()];$('#singleMode').classList.toggle('active',m==='single');$('#multiMode').classList.toggle('active',m==='multi');$('#singleMode').setAttribute('aria-pressed',String(m==='single'));$('#multiMode').setAttribute('aria-pressed',String(m==='multi'));$('#followSection').hidden=m!=='multi';renderSteps();updatePreview()}
+function field(label,control){let l=el('label');l.append(el('span','',label),control);return l}
+function makeQuestionCard(s,i){let card=el('div','follow-step'),head=el('div','stephead'),actions=el('div');head.append(el('span','',t('stepQuestion')+' '+(i+1)));if(i>0){let k=i-1;for(const [label,icon,fn,disabled] of [[t('moveUp'),'↑',()=>moveStep(k,-1),k===0],[t('moveDown'),'↓',()=>moveStep(k,1),k===followSteps.length-1],[t('removeStep'),'✕',()=>{followSteps.splice(k,1);renderSteps();updatePreview()},false]]){let b=el('button','',icon);b.type='button';b.disabled=disabled;b.setAttribute('aria-label',label);b.title=label;b.onclick=fn;actions.append(b)}}head.append(actions);card.append(head);
+let q=el('input');q.value=s.q;q.maxLength=140;q.required=true;q.placeholder=t('stepQuestion');q.oninput=()=>{s.q=q.value};card.append(field(t('question'),q));
+let sel=el('select');for(const [value,label] of [['playful','rightRule'],['choice','freeRule'],['date','dateAnswer'],['time','timeAnswer']]){let o=el('option','',t(label));o.value=value;sel.append(o)}sel.value=s.type;sel.onchange=()=>{s.type=sel.value;if(['playful','choice'].includes(s.type)&&s.options.length<2)s.options=['',''];renderSteps();updatePreview()};card.append(field(t('rule'),sel));
+if(['playful','choice'].includes(s.type)){card.append(el('p','rule-note',t(s.type==='playful'?'rightHelp':'freeHelp')));if(!Array.isArray(s.optionPhotos))s.optionPhotos=[];s.optionPhotos=s.options.map((_,k)=>s.optionPhotos[k]||'');let picToggle=el('input');picToggle.type='checkbox';picToggle.checked=s.pictureMode===true;picToggle.onchange=()=>{s.pictureMode=picToggle.checked;renderSteps();updatePreview()};let picLabel=el('label','shuffle-setting');picLabel.append(picToggle,el('span','',t('pictureAnswers')));card.append(picLabel);if(s.pictureMode)card.append(el('p','rule-note',t('pictureHelp')));let options=el('div','option-list');s.options.forEach((v,k)=>{let row=el('div','option-row'),input=el('input');input.value=v;input.maxLength=80;input.required=true;input.placeholder=t('option')+' '+(k+1);input.setAttribute('aria-label',t('option')+' '+(k+1));input.oninput=()=>{s.options[k]=input.value};row.append(input);
+if(s.type==='playful'){let selected=k===s.preferredIndex,b=el('button','right-toggle'+(selected?' picked':''),selected?'✓ '+t('preferred'):t('makePreferred'));b.type='button';b.setAttribute('aria-pressed',String(selected));b.onclick=()=>{s.preferredIndex=k;renderSteps();updatePreview()};row.append(b)}
+let remove=el('button','remove-option','✕');remove.type='button';remove.title=t('removeOption');remove.setAttribute('aria-label',t('removeOption')+' '+(k+1));remove.disabled=s.options.length<=2;remove.onclick=()=>{s.options.splice(k,1);s.optionPhotos.splice(k,1);if(s.preferredIndex===k)s.preferredIndex=0;else if(s.preferredIndex>k)s.preferredIndex--;renderSteps();updatePreview()};row.append(remove);if(s.pictureMode){let wrapper=el('div','picture-editor-option');wrapper.append(row);let photoRow=el('div','option-photo-editor');let current=safePhoto(s.optionPhotos[k]);if(current){let img=el('img','option-thumb');img.src=current;img.alt=v||t('option');photoRow.append(img)}else photoRow.append(el('div','option-thumb placeholder','♡'));let controls=el('div','option-photo-controls');let upload=el('input');upload.type='file';upload.accept='image/jpeg,image/png,image/webp,image/gif';upload.setAttribute('aria-label',t(current?'changePicture':'addPicture')+' '+(k+1));upload.onchange=async()=>{let file=upload.files[0];if(!file)return;photoBusy=true;upload.disabled=true;notify(t('photoLoading'));try{let img=await preparePhoto(file);s.optionPhotos[k]=img;renderSteps();updatePreview()}catch{notify(t('photoError'))}finally{photoBusy=false;upload.disabled=false}};controls.append(upload);if(current){let del=el('button','secondary',t('removePicture'));del.type='button';del.onclick=()=>{s.optionPhotos[k]='';renderSteps();updatePreview()};controls.append(del)}photoRow.append(controls);wrapper.append(photoRow);options.append(wrapper)}else options.append(row)});card.append(options);let add=el('button','add-step',t('addOption'));add.type='button';add.disabled=s.options.length>=10;add.onclick=()=>{s.options.push('');s.optionPhotos.push('');renderSteps();updatePreview()};card.append(add)}
+if(s.type==='playful'){let b=el('select');for(const [k,label] of [['run','run'],['shrink','shrink'],['grow','growPreferred'],['text','change'],['spin','spin'],['shake','shake'],['bounce','bounce'],['fade','fade'],['flip','flip']]){let opt=el('option','',t(label));opt.value=k;b.append(opt)}b.value=s.behavior;b.onchange=()=>{s.behavior=b.value;updatePreview()};card.append(field(t('wrongBehavior'),b))}
+return card}
+function renderSteps(){if(firstQuestion)$('#firstQuestion').replaceChildren(makeQuestionCard(firstQuestion,0));let list=$('#followList');list.replaceChildren();if(mode==='multi')followSteps.forEach((s,i)=>list.append(makeQuestionCard(s,i+1)));$('#addStep').disabled=followSteps.length>=12}
+function moveStep(i,delta){let j=i+delta;if(j<0||j>=followSteps.length)return;[followSteps[i],followSteps[j]]=[followSteps[j],followSteps[i]];renderSteps();updatePreview()}
+function moviePreset(){let d=normalize(templateData(templates.find(a=>a[10]==='movie')));firstQuestion=d.questions[0];followSteps=d.questions.slice(1);form.elements.success.value=d.success;currentEmoji=d.emoji;setMode('multi')}
+$('#singleMode').onclick=()=>setMode('single');$('#multiMode').onclick=()=>setMode('multi');$('#addStep').onclick=()=>{if(followSteps.length<12){followSteps.push(emptyStep());renderSteps();updatePreview()}};$('#moviePreset').onclick=moviePreset;
+function formData(){let data=Object.fromEntries(new FormData(form));return {...data,expires:data.expires?new Date(data.expires).getTime():null,shuffle:form.elements.shuffle.checked,photo:currentPhoto,theme:currentTheme,emoji:currentEmoji,lang,questions:[firstQuestion,...(mode==='multi'?followSteps:[])]}}
+function renderThemes(){let target=$('#themes');target.replaceChildren();for(const [name,color] of Object.entries(colors)){let b=el('button','themeopt'+(currentTheme===name?' selected':''),currentTheme===name?'✓':'');b.type='button';b.style.background=color;b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',String(currentTheme===name));b.onclick=()=>{currentTheme=name;renderThemes();updatePreview()};target.append(b)}}
+function updatePreview(){let d=formData();try{game($('#previewGame'),normalize(d))}catch{ $('#previewGame').textContent=t('question') }$('#sharebox').hidden=true}
+function show(page){route=page;for(const id of ['home','creator','recipient'])$('#'+id).hidden=id!==page;window.scrollTo({top:0,behavior:'instant'});document.title=(page==='recipient'?'A question for you':'OnlyYes — Make someone’s day')}
+function edit(raw,id=null){let d=normalize(raw);editingId=id;firstQuestion=d.questions[0];followSteps=d.questions.slice(1);mode=followSteps.length?'multi':'single';currentTheme=d.theme;currentEmoji=d.emoji;for(const k of ['success','to','from','welcome'])form.elements[k].value=d[k]||'';form.elements.cardAnimation.value=d.cardAnimation;form.elements.shuffle.checked=d.shuffle;$('#expiresInput').value=d.expires?new Date(d.expires-new Date(d.expires).getTimezoneOffset()*60000).toISOString().slice(0,16):'';currentPhoto=d.photo;$('#photoInput').value='';photoPreview();renderThemes();show('creator');setMode(mode)}
+function renderGallery(){let f=$('#filters');f.replaceChildren();for(const cat of ['all','dating','couples','friends','fun']){let b=el('button','filter'+(cat===filter?' active':''),t(cat));b.onclick=()=>{filter=cat;renderGallery()};f.append(b)}let grid=$('#templategrid');grid.replaceChildren();for(const a of templates.filter(a=>filter==='all'||a[0]===filter)){let b=el('button','template');let art=el('div','templateart',a[1]);art.style.setProperty('--card',a[3]);let body=el('div','templatebody');body.append(el('span','category',t(a[0])+(activitySteps(a).length?(lang==='mn'?' · '+(activitySteps(a).length+1)+' асуулт':' · '+(activitySteps(a).length+1)+' questions'):'')),el('h3','',a[lang==='mn'?5:4]),el('span','use',t('use')+' ♡'));b.append(art,body);b.onclick=()=>edit(templateData(a));grid.append(b)}}
+function localize(){document.documentElement.lang=lang;for(const n of $$('[data-t]')){let k=n.dataset.t;if(k==='hero')n.innerHTML=t(k);else n.textContent=t(k)}$('#language').textContent=lang.toUpperCase()+' ▾';renderGallery();game($('#demo'),{...templateData(),steps:[]});if(route==='creator'){renderSteps();updatePreview()}}
+function bytes64(bytes){let str='';for(let i=0;i<bytes.length;i+=8192)str+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(str).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')}
+function from64(s){let b=atob(s.replaceAll('-','+').replaceAll('_','/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+async function packPayload(data){let raw=new TextEncoder().encode(JSON.stringify(data));if(raw.length>100000)throw Error('long');if(typeof CompressionStream!=='undefined'){try{let zipped=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());if(zipped.length<raw.length)return '~'+bytes64(zipped)}catch{}}return bytes64(raw)}
+async function unpackPayload(s){if(!s||s.length>150000)throw Error('length');let bytes=from64(s[0]==='~'?s.slice(1):s);if(s[0]==='~'){if(typeof DecompressionStream==='undefined')throw Error('compression unsupported');let reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),parts=[],size=0;while(true){let {done,value}=await reader.read();if(done)break;size+=value.length;if(size>100000){await reader.cancel();throw Error('large payload')}parts.push(value)}bytes=new Uint8Array(size);let k=0;for(const part of parts){bytes.set(part,k);k+=part.length}}return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))}
+function origin(){return location.protocol==='file:'?'https://onlyyes-play.balanceddrape7.chatgpt.site/':location.origin+location.pathname}
+async function link(d){return origin()+'#q='+await packPayload(d)}
+async function responseLink(d){return origin()+'#r='+await packPayload(d)}
+function goHome(){if(/^#(q|r)=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);show('home')}
+function normalizeResponse(d){if(!d||!Array.isArray(d.rows)||d.rows.length<1||d.rows.length>13)throw Error('response');let str=(v,n)=>typeof v==='string'?v.slice(0,n):'';let rows=d.rows.map(r=>({q:str(r?.q,140),a:str(r?.a,160),photo:safePhoto(r?.photo)}));if(rows.some(r=>!r.q||!r.a))throw Error('response');return {cardAnimation:animationValue(d.cardAnimation),title:str(d.title,160),from:str(d.from,40),to:str(d.to,40),theme:Object.hasOwn(colors,d.theme)?d.theme:'rose',photo:safePhoto(d.photo),lang:d.lang==='mn'?'mn':'en',rows}}
+function renderResponse(root,d,canSend=false){let g=d.lang==='mn'?mn:en;root.dataset.theme=d.theme;root.replaceChildren();cardMotion(root,d.cardAnimation);if(d.photo)addPhoto(root,d.photo);else root.append(el('div','celebrate','💖'));root.append(el('div','response-tag',g.responseTitle),el('h3','summary-title',d.title||g.complete));if(d.from||d.to)root.append(el('p','muted',[d.from,d.to].filter(Boolean).join(' ♡ ')));let list=el('div','plan-summary response-rows');d.rows.forEach(r=>{let row=el('div','plan-row');let details=el('div','response-detail');details.append(el('small','',r.q),el('strong','',r.a));if(r.photo){let image=el('img','response-thumb');image.src=r.photo;image.alt='';row.append(image)}row.append(details);list.append(row)});root.append(list);let actions=el('div','game-nav'),copyPlan=el('button','secondary',g.copyPlan);copyPlan.onclick=()=>copy(d.rows.map(r=>r.q+': '+r.a).join('\n'),g.planCopied);let download=el('button','gameyes',g.downloadCard);download.onclick=async()=>{download.disabled=true;download.textContent=g.downloading;try{await downloadResponseCard(d)}catch{notify(g.downloadError)}finally{download.disabled=false;download.textContent=g.downloadCard}};actions.append(download,copyPlan);root.append(actions,el('p','muted',g.optionalPlan));if(canSend){let primary=el('button','gameyes',g.shareResponse),copyLink=el('button','secondary',g.copyResponse);primary.disabled=true;copyLink.disabled=true;root.append(el('p','muted',g.responseHint),primary,copyLink);let qr=el('div','qr-panel');root.append(qr);responseLink(d).then(url=>{if(!root.contains(qr))return;primary.disabled=false;copyLink.disabled=false;primary.onclick=()=>shareUrl(url,g.responseTitle);copyLink.onclick=()=>copy(url,g.responseCopied);renderQR(qr,url,g)}).catch(()=>{if(root.contains(qr))qr.textContent=g.responseError})}}
+const pngPalette={rose:['#fff4f7','#f5d1de','#b54168','#fff'],lavender:['#f6f1ff','#dfd3f8','#7756ab','#fff'],peach:['#fff5ed','#f6d9c3','#a65b3a','#fff'],mint:['#edf9f4','#caeadd','#317e62','#fff']};
+function wrapCanvas(ctx,value,max){let lines=[],line='';for(const paragraph of String(value||'').split('\n')){line='';for(const word of paragraph.split(/\s+/)){let candidate=line?line+' '+word:word;if(ctx.measureText(candidate).width<=max){line=candidate;continue}if(line){lines.push(line);line=''}for(const char of word){if(line&&ctx.measureText(line+char).width>max){lines.push(line);line=''}line+=char}}lines.push(line)}return lines.length?lines:['']}
+function rounded(ctx,x,y,w,h,r,fill){ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function fittedPicture(ctx,img,x,y,w,h,r){if(!img)return;let scale=Math.max(w/img.naturalWidth,h/img.naturalHeight),sw=w/scale,sh=h/scale;ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.clip();ctx.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,x,y,w,h);ctx.restore()}
+async function loadCardPhoto(photo){if(!safePhoto(photo))return null;let img=new Image();img.src=photo;try{await img.decode();return img}catch{return null}}
+async function downloadResponseCard(d){const g=d.lang==='mn'?mn:en,palette=pngPalette[d.theme]||pngPalette.rose,[bg,soft,accent,white]=palette;let canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx)throw Error('canvas');const W=760,M=48,inner=W-2*M;let photo=await loadCardPhoto(d.photo),photos=await Promise.all(d.rows.map(r=>loadCardPhoto(r.photo)));ctx.font='700 46px system-ui, sans-serif';let title=wrapCanvas(ctx,d.title||g.complete,inner-32);ctx.font='500 24px system-ui, sans-serif';let people=wrapCanvas(ctx,[d.from,d.to].filter(Boolean).join(' ♡ '),inner-32);let layouts=d.rows.map((row,i)=>{let width=inner-48-(photos[i]?108:0);ctx.font='500 23px system-ui, sans-serif';let q=wrapCanvas(ctx,row.q,width);ctx.font='700 30px system-ui, sans-serif';let a=wrapCanvas(ctx,row.a,width);return {q,a,h:Math.max(photos[i]?112:0,24+q.length*31+a.length*38+24)}});let header=100+(photo?160:75)+title.length*58+(d.from||d.to?people.length*30+14:0)+30;let H=header+layouts.reduce((sum,r)=>sum+r.h+16,0)+112;canvas.width=W*2;canvas.height=H*2;ctx.scale(2,2);ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);rounded(ctx,20,20,W-40,H-40,28,white);rounded(ctx,36,36,W-72,header-48,22,soft);ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle=accent;ctx.font='800 25px system-ui, sans-serif';ctx.fillText('onlyyes.  ♡',W/2,56);let y=102;if(photo){fittedPicture(ctx,photo,W/2-64,y,128,128,22);y+=148}else{ctx.font='48px system-ui, sans-serif';ctx.fillText('♡',W/2,y);y+=66}ctx.font='700 46px system-ui, sans-serif';ctx.fillStyle='#392b35';title.forEach(line=>{ctx.fillText(line,W/2,y);y+=58});if(d.from||d.to){ctx.fillStyle=accent;ctx.font='500 24px system-ui, sans-serif';people.forEach(line=>{ctx.fillText(line,W/2,y);y+=30})}y=header;ctx.textAlign='left';layouts.forEach((r,i)=>{rounded(ctx,M,y,inner,r.h,18,bg);let x=M+24;if(photos[i]){fittedPicture(ctx,photos[i],x,y+16,80,80,12);x+=108}let yy=y+16;ctx.fillStyle=accent;ctx.font='500 23px system-ui, sans-serif';r.q.forEach(line=>{ctx.fillText(line,x,yy);yy+=31});ctx.fillStyle='#392b35';ctx.font='700 30px system-ui, sans-serif';r.a.forEach(line=>{ctx.fillText(line,x,yy);yy+=38});y+=r.h+16});ctx.textAlign='center';ctx.fillStyle=accent;ctx.font='500 18px system-ui, sans-serif';ctx.fillText(g.responseTitle+' · OnlyYes',W/2,y+16);ctx.font='400 15px system-ui, sans-serif';ctx.fillText(g.optionalPlan,W/2,y+44);let blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('PNG')),'image/png'));let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='OnlyYes-Completed-Card.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function makeQR(url){if(url.length>2953)throw Error('QR capacity');let q=new LocalQRCode(-1,url.length<=2200?0:1);q.addData(url);q.make();return q}
+function renderQR(container,url,g){container.replaceChildren();let q;try{q=makeQR(url)}catch{container.append(el('p','muted',g.tooLongQR));return}let n=q.getModuleCount(),scale=Math.max(4,Math.floor(720/(n+8))),size=(n+8)*scale,canvas=el('canvas','qr-canvas');canvas.width=canvas.height=size;canvas.setAttribute('aria-label',g.qrTitle);let ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,size,size);ctx.fillStyle='#16121b';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))ctx.fillRect((x+4)*scale,(y+4)*scale,scale,scale);container.append(el('strong','',g.qrTitle),canvas);let a=el('a','secondary',g.downloadQR);a.download='OnlyYes-QR.png';a.href=canvas.toDataURL('image/png');let actions=el('div','game-nav');actions.append(a);let share=el('button','secondary',g.shareQR);share.type='button';share.onclick=()=>canvas.toBlob(async blob=>{if(!blob)return;let file=new File([blob],'OnlyYes-QR.png',{type:'image/png'});if(navigator.share&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'OnlyYes'})}catch{}}else a.click()},'image/png');actions.append(share);container.append(actions,el('p','muted',g.qrPrivacy))}
+async function shareUrl(url,title){if(navigator.share){try{await navigator.share({title,url})}catch(e){if(e.name!=='AbortError')await copy(url)}}else await copy(url)}
+function photoPreview(){let box=$('#photoPreview');box.hidden=!currentPhoto;if(currentPhoto)$('#photoThumb').src=currentPhoto;else $('#photoThumb').removeAttribute('src')}
+async function preparePhoto(file){if(!file||!file.type.startsWith('image/')||file.size>20*1024*1024)throw Error('file');let url=URL.createObjectURL(file);try{let img=new Image();img.src=url;await img.decode();let canvas=document.createElement('canvas');let ctx=canvas.getContext('2d');for(const width of [120,96,80,64,48]){let ratio=Math.min(1,width/Math.max(img.naturalWidth,img.naturalHeight));canvas.width=Math.max(1,Math.round(img.naturalWidth*ratio));canvas.height=Math.max(1,Math.round(img.naturalHeight*ratio));ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);for(const quality of [.45,.3,.18]){let out=canvas.toDataURL('image/webp',quality);if(safePhoto(out)&&out.length<=1700)return out}}let out=canvas.toDataURL('image/jpeg',.3);if(!safePhoto(out))throw Error('photo');return out}finally{URL.revokeObjectURL(url)}}
+function readSaved(){try{let v=JSON.parse(localStorage.getItem('onlyyes-questions')||'[]');return Array.isArray(v)?v:[]}catch{return []}}
+function saveSaved(items){try{localStorage.setItem('onlyyes-questions',JSON.stringify(items));return true}catch{return false}}
+function notify(msg){let n=$('#toast');n.textContent=msg;n.style.display='block';clearTimeout(notify.timer);notify.timer=setTimeout(()=>n.style.display='none',2400)}
+async function copy(url,message=t('copied')){try{await navigator.clipboard.writeText(url);notify(message)}catch{let a=el('textarea');a.value=url;document.body.append(a);a.select();let copied=false;try{copied=document.execCommand('copy')}catch{}a.remove();if(copied)notify(message);else window.prompt(t('copy'),url)}}
+$('#photoInput').onchange=async()=>{let file=$('#photoInput').files[0];if(!file)return;photoBusy=true;notify(t('photoLoading'));try{currentPhoto=await preparePhoto(file);photoPreview();updatePreview()}catch{notify(t('photoError'))}finally{photoBusy=false}};$('#removePhoto').onclick=()=>{currentPhoto='';$('#photoInput').value='';photoPreview();updatePreview()};form.addEventListener('input',updatePreview);form.addEventListener('change',updatePreview);
+form.onsubmit=async e=>{e.preventDefault();if(photoBusy){notify(t('photoLoading'));return}let d;try{if(mode==='multi'&&!followSteps.length)throw Error('no steps');d=normalize(formData())}catch{notify(t('validQuestions'));return}if(d.questions.some(q=>q.pictureMode&&q.optionPhotos.some(photo=>!photo))){notify(t('pictureRequired'));return}if(expired(d)){notify(t('invalidExpiry'));return}let submit=form.querySelector('button[type=submit]');submit.disabled=true;try{let url=await link(d),items=readSaved(),id=editingId||String(Date.now());items=items.filter(x=>x.id!==id);items.unshift({id,d});if(!saveSaved(items))notify('Local storage is unavailable. Copy your link now.');editingId=id;lastLink=url;$('#shareurl').value=url;$('#sharebox').hidden=false;renderQR($('#inviteQR'),url,lang==='mn'?mn:en);$('#sharebox').scrollIntoView({behavior:'smooth',block:'nearest'})}catch{notify(t('qrError'))}finally{submit.disabled=false}};
+$('#copy').onclick=()=>copy(lastLink);$('#openGame').onclick=()=>window.open(lastLink,'_blank','noopener');$('#nativeShare').onclick=()=>shareUrl(lastLink,'OnlyYes');
+$('#resetPreview').onclick=()=>updatePreview();$('#language').onclick=()=>{lang=lang==='en'?'mn':'en';try{localStorage.setItem('onlyyes-lang',lang)}catch{}localize()};
+for(const b of $$('[data-create]'))b.onclick=()=>{if(/^#(q|r)=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);edit({...templateData(),steps:[]})};for(const b of $$('[data-home],.brand'))b.addEventListener('click',e=>{e.preventDefault();goHome()});
+for(const a of $$('.navlinks a'))a.onclick=e=>{e.preventDefault();goHome();$(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})};
+function showSaved(){let target=$('#savedList');target.replaceChildren();const items=readSaved();if(!items.length)target.append(el('p','muted',t('empty')));for(const item of items){try{let d=normalize(item.d),row=el('div','saveditem'),actions=el('div','savedactions');row.append(el('strong','',d.q));for(const [label,fn] of [[t('edit'),()=>{$('#savedDialog').close();edit(d,item.id)}],[t('copy'),async()=>copy(await link(d))],[t('remove'),()=>{saveSaved(readSaved().filter(x=>x.id!==item.id));showSaved()}]]){let b=el('button','plain',label);b.onclick=fn;actions.append(b)}row.append(actions);target.append(row)}catch{}}}
+$('#saved').onclick=$('#footerSaved').onclick=()=>{showSaved();$('#savedDialog').showModal()};$('#closeSaved').onclick=()=>$('#savedDialog').close();
+async function hashRoute(){let hash=location.hash;if(/^#(q|r)=/.test(hash)){try{let raw=await unpackPayload(hash.slice(3));if(location.hash!==hash)return;if(hash.startsWith('#r=')){let d=normalizeResponse(raw);lang=d.lang;localize();show('recipient');renderResponse($('#recipientGame'),d,false)}else{let d=normalize(raw);lang=d.lang;localize();show('recipient');game($('#recipientGame'),d)}}catch{if(location.hash!==hash)return;show('recipient');$('#recipientGame').textContent=t(hash.startsWith('#r=')?'responseError':'invalid')}}else if(route==='recipient')goHome()}
+localize();hashRoute();window.addEventListener('hashchange',hashRoute);
+
+</script></body></html>

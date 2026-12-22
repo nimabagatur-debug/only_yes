@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Only yes</title>
-<meta name="claude:search" content="A playful question maker like the viral page where the No button runs away. The sender writes one or more questions with choices, marks which can be clicked, and shares a link. The receiver can only pick the allowed choices. Raspberry pink page with a popcorn character, in English and Mongolian.">
+<meta name="claude:search" content="A playful question maker like the viral page where the No button runs away. It opens on a four-question movie invitation. An editing page at #edit lets the sender write questions, mark which choices can be clicked, and share a link. The receiver can only pick the allowed choices. Raspberry pink page with a popcorn character, in English and Mongolian.">
 <meta property="og:title" content="Танд нэг асуулт байна 💌">
 <meta property="og:description" content="Нээгээд хариултаа сонгоорой.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
@@ -140,8 +140,9 @@ const plan=l=>({...copyOf(T[l].pre_[0][1]),n:'',l});
 const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec=s=>{try{return clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0)))))}catch{return null}};
 let framed=true;try{framed=self.top!==self}catch{}
-const isPlan=location.hash==='#movie';
-const got=isPlan?plan('mn'):location.hash.length>12?dec(location.hash.slice(1)):null;
+// no hash = the movie invitation, #edit = the editing page, long hash = a copied link
+const edit=location.hash==='#edit',sent=!edit&&location.hash.length>12?dec(location.hash.slice(1)):null,isPlan=!edit&&!sent;
+const got=edit?null:sent||plan('mn');
 let S=got||plan('mn'),tries=0,at=0,picks=[],shown=0;
 const L=()=>T[S.l];
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;if(tag==='button')e.type='button';return e};
